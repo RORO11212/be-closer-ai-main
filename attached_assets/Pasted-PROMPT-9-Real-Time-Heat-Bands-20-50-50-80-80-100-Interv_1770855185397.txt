@@ -1,0 +1,242 @@
+PROMPT #9 — Real-Time Heat Bands (20–50 / 50–80 / 80–100) + Intervention Questions (HE/EN) + Include in AI Prompt
+
+GOAL
+Add a real-time “Heat Band Intervention” system during Live Session:
+- LOW band (20–50) → gentle reflection questions
+- MID band (50–80) → needs + rephrase questions
+- HIGH band (80–100) → pause + boundary questions
+Interventions must be content-driven (Firestore contentConfigs), saved to Firestore, and included in the final AI prompt (live_guidance + end_report).
+
+HARD RULES
+- NO audio storage. Only numeric meter values + user-entered short text / selections.
+- Stable behavior: no flickering, no spamming.
+- All new questions must be bilingual (he/en).
+- ALL UI text must come from i18n; content text comes from {he,en} in question_bank.
+- Must work even if configs fail (fallback to cached last-known-good).
+
+========================================================
+A) FIRESTORE DATA MODEL UPDATES
+========================================================
+
+Update sessions/{sessionId} with:
+
+- heatBandState: "low" | "mid" | "high"
+- heatBands: { lowSeconds: number, midSeconds: number, highSeconds: number }
+- interventionCount: number
+- lastInterventionAt?: Timestamp
+
+- interventions: Array<{
+    ts: Timestamp,
+    band: "low"|"mid"|"high",
+    interventionId: string,
+    questionId: string,
+    answerType: "text"|"single"|"multi"|"scale",
+    answerValue: any
+  }>
+
+OPTIONAL (cap to 120):
+- heatSamples?: Array<{ ts: Timestamp, value: number }>
+
+Note: Maintain array caps (answers <= 200, interventions <= 60, heatSamples <= 120).
+
+========================================================
+B) HEAT BAND DETECTION (STABLE)
+========================================================
+
+Assume meter produces a normalized 0–100 “voice intensity”.
+
+Bands:
+- LOW: 20–50
+- MID: 50–80
+- HIGH: 80–100
+
+Stability:
+1) Smoothing: EMA alpha = 0.2
+2) Hysteresis:
+   - Need >= 3 seconds sustained in new band to upgrade
+   - Need >= 4 seconds sustained below threshold to downgrade
+3) Cooldown between interventions:
+   - LOW: 60s
+   - MID: 45s
+   - HIGH: 25s
+4) Safety:
+   - If HIGH sustained for >= 6 seconds, force “High Pause” intervention even if cooldown passed only 10s (override rule).
+
+Accumulate time counters:
+- Each second, add +1 to the current band counter in heatBands.
+
+========================================================
+C) ADD NEW CONTENT CONFIG: contentConfigs/heat_questions
+========================================================
+
+Create a new config doc:
+
+Document: contentConfigs/heat_questions
+Fields: { version: 1, json: <below>, updatedAt: serverTimestamp }
+
+JSON (exact):
+{
+  "cooldowns": { "low": 60, "mid": 45, "high": 25 },
+  "bands": {
+    "low": {
+      "interventions": [
+        { "id": "low_reflect_1", "questionId": "low_feeling_word", "priority": 1 },
+        { "id": "low_intent_1", "questionId": "low_intent", "priority": 2 }
+      ]
+    },
+    "mid": {
+      "interventions": [
+        { "id": "mid_need_1", "questionId": "mid_need_now", "priority": 1 },
+        { "id": "mid_rephrase_1", "questionId": "mid_rephrase", "priority": 2 }
+      ]
+    },
+    "high": {
+      "interventions": [
+        { "id": "high_pause_1", "questionId": "high_pause_ack", "priority": 1 },
+        { "id": "high_boundary_1", "questionId": "high_boundary_request", "priority": 2 }
+      ]
+    }
+  }
+}
+
+Add Zod schema validation + AsyncStorage caching exactly like Prompt #5.
+
+Selection logic:
+- Choose the highest priority intervention not used recently in the last 3 interventions.
+- If all used recently, choose priority 1.
+
+========================================================
+D) ADD NEW QUESTIONS TO question_bank (BILINGUAL)
+========================================================
+
+Update contentConfigs/question_bank.json (json payload) by ADDING these questions (do not remove existing ones):
+
+1) low_feeling_word (single)
+- HE: "בחר מילה אחת לרגש שלך עכשיו"
+- EN: "Pick one word for what you feel right now"
+Choices:
+- angry / hurt / stressed / sad / calm
+
+2) low_intent (single)
+- HE: "מה הכוונה שלך בשיחה הזו?"
+- EN: "What is your intention in this conversation?"
+Choices:
+- understand / be_understood / solve / reconnect / pause
+
+3) mid_need_now (single)
+- HE: "איזה צורך הכי חזק אצלך כרגע?"
+- EN: "Which need is strongest for you right now?"
+Choices:
+- appreciation / respect / being_heard / clarity / space / safety
+
+4) mid_rephrase (text)
+- HE: "כתוב משפט אחד מחדש בצורה רכה: 'אני מרגיש/ה ___ ואני צריך/ה ___'"
+- EN: "Rewrite one sentence softly: 'I feel ___ and I need ___'"
+Validation: required true, maxLength 140
+
+5) high_pause_ack (single)
+- HE: "עצירה של 60 שניות. מסכימים לעצור רגע לנשימה?"
+- EN: "60-second pause. Can you agree to pause and breathe?"
+Choices:
+- yes_pause / no_pause
+If no_pause selected → show follow-up text (in UI) encouraging minimal pause (no extra question needed, just guidance copy).
+
+6) high_boundary_request (single)
+- HE: "מה הגבול הבריא עכשיו?"
+- EN: "What is the healthiest boundary right now?"
+Choices:
+- pause_5_min / speak_slower / one_person_at_time / continue_later / stop_now
+
+Question object format must match existing question schema:
+- questionId
+- type
+- text {he,en}
+- helperText {he,en}
+- choices [{value,label{he,en}}] when needed
+- validation
+
+Keep all strings bilingual.
+
+========================================================
+E) LIVE SESSION RUNTIME INTERVENTION MODAL (UI)
+========================================================
+
+Create an InterventionModal overlay component:
+- Shown during LiveConflictMode when an intervention triggers
+- Calm premium design
+- One question per modal
+- For HIGH band, require explicit selection (cannot dismiss without answering)
+- For LOW/MID, allow “Not now” dismiss (still log a dismissed event as intervention with answerValue = "dismissed")
+
+When answered:
+- Append to sessions.interventions[]
+- Update lastInterventionAt, interventionCount
+- Continue the normal flow (do not break the app flow)
+
+Also: If HIGH band triggers, optionally route to Break screen after high_pause_ack == yes_pause.
+
+========================================================
+F) INCLUDE HEAT BANDS + INTERVENTIONS IN AI PROMPT
+========================================================
+
+Update Cloud Function /aiGuidance (live_guidance and end_report):
+
+Prompt input JSON MUST include:
+
+"HeatSummary": {
+  "avgLevel": number,
+  "peakLevel": number,
+  "currentBand": "low|mid|high",
+  "bandSeconds": { "low": n, "mid": n, "high": n },
+  "interventionCount": n,
+  "recentInterventions": [
+    { "band": "...", "questionId": "...", "answerValue": "...", "ts": "..." }
+  ]
+}
+
+Also include:
+- CoupleProfile from couples/{uid}
+- SessionSetup from sessions.setup (Prompt #8)
+- FlowAnswers from sessions.answers
+- Language
+
+System message:
+"You are a professional couples therapist. Calm, non-judgmental, actionable. Avoid blame. Focus on emotional safety and next steps."
+
+User message:
+Provide ONLY one structured JSON object with all the above.
+
+Output MUST match ai_report_schema requiredKeys:
+title, situation_summary, what_to_do_now, questions_to_ask_next, micro_script, repair_suggestion, risk_flag, language
+
+Ensure output language == requested language (he/en).
+
+========================================================
+G) TESTS
+========================================================
+
+Add tests:
+1) Band transition hysteresis prevents flicker
+2) Cooldown blocks repeated triggers
+3) Intervention selection avoids repeating same ID in last 3
+4) AI prompt builder includes HeatSummary + recentInterventions
+
+========================================================
+H) ACCEPTANCE CHECKLIST
+========================================================
+
+1) When voice level stays in 20–50 → LOW interventions trigger (not spam)
+2) When 50–80 → MID interventions trigger
+3) When 80–100 → HIGH interventions trigger quickly + cannot dismiss
+4) Interventions saved to Firestore sessions.interventions[]
+5) band seconds accumulate correctly
+6) /aiGuidance includes heat bands + interventions
+7) App remains smooth and stable
+
+DELIVER end-to-end working implementation.
+
+IMPORTANT:
+Also update the seed script (seed:content) to upload/merge:
+- the updated question_bank (with new questions)
+- the new heat_questions config doc
+So that everything works immediately after seeding.

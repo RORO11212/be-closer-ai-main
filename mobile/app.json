@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Couple Conflict Coach",
+    "slug": "couple-conflict-coach",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "We use the microphone to measure voice volume during conflict sessions."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#4F46E5"
+      },
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "522ab617-7719-4fa9-8f52-1fe0d822a16b"
+      }
+    }
+  }
+}

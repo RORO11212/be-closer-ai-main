@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "escalation_levels": {
+    "calm": { "db_range": [0, 40], "color": "success", "label_key": "conflict.quiet" },
+    "normal": { "db_range": [40, 65], "color": "warning", "label_key": "conflict.normal" },
+    "elevated": { "db_range": [65, 80], "color": "danger", "label_key": "conflict.loud" },
+    "dangerous": { "db_range": [80, 120], "color": "danger", "label_key": "conflict.dangerous" }
+  },
+  "auto_break_threshold": 80,
+  "auto_break_duration_seconds": 10,
+  "intensity_weights": {
+    "decibel": 0.4,
+    "self_reported": 0.6
+  }
+}

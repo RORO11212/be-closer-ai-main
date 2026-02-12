@@ -1,0 +1,302 @@
+PROMPT #7 — Therapist Collaboration (Safe, Tiered Sharing + Therapist Dashboard MVP)
+
+GOAL:
+Implement therapist collaboration in a SAFE, non-real-time way.
+NO “SOS live”, NO “send the hot chat to therapist now”.
+This is insight sharing, not therapy in real-time.
+
+SCOPE (MVP):
+A) Couple can link a therapist (by email invite or in-app list placeholder)
+B) Level 1 sharing: Send a clean session summary (NO raw text, NO insults)
+C) Level 2 sharing: Show patterns over time (topics, decibel patterns, needs)
+D) Therapist dashboard (minimal): list of linked couples + shared summaries + patterns
+E) Permissions: couple controls what is shared and can revoke anytime
+F) Localization: Hebrew + English, device language auto
+
+-------------------------------------------------------
+1) DATA MODEL (Firestore)
+-------------------------------------------------------
+
+/users/{uid}
+- email
+- displayName
+- language
+- createdAt
+
+/couples/{uid}
+- partnerA: { name, gender }
+- partnerB: { name, gender }
+- relationshipDuration
+- communicationStyleTags: string[]
+- conflictSensitivity: "low"|"medium"|"high"
+- onboardingCompleted: boolean
+- linkedTherapist: {
+    therapistId: string | null,
+    therapistEmail: string | null,
+    status: "none"|"pending"|"linked"|"revoked",
+    permissions: {
+      shareLevel: 1|2|3,
+      allowTherapistNotes: boolean
+    },
+    invitedAt?: Timestamp,
+    linkedAt?: Timestamp,
+    revokedAt?: Timestamp
+  }
+
+/sessions/{sessionId}
+- uid
+- startedAt
+- endedAt
+- language
+- avgLevel
+- peakLevel
+- timeInHigh
+- timeInDangerous
+- breakCount
+- answers: [
+    { stepId, questionId, value, createdAt }
+  ]
+- derived: {
+    topicTags: string[],
+    needs: string[],
+    closureQuality: "none"|"partial"|"good"
+  }
+
+/sharedSummaries/{shareId}
+- uid (owner couple)
+- therapistId
+- sessionId
+- shareLevel: 1|2
+- createdAt
+- language
+- payload: {
+    level1?: {
+      topic: string,
+      avgDb: number,
+      peakDb: number,
+      heatSummary: "low"|"medium"|"high",
+      needs: string[],
+      closure: "none"|"partial"|"good",
+      cleanSummaryText: string
+    },
+    level2?: {
+      recurringTopics: [{ tag: string, count: number }],
+      escalationPatterns: {
+        commonTriggerTags: string[],
+        avgPeakTrend: "up"|"down"|"flat"
+      },
+      recurringNeeds: [{ need: string, count: number }],
+      notesForTherapist: string
+    }
+  }
+
+/therapists/{therapistId}
+- email
+- name
+- createdAt
+- status: "active"
+- linkedCouples: string[] (uids)  // optional for quick lists
+
+/therapistInvites/{inviteId}
+- uid
+- therapistEmail
+- status: "pending"|"accepted"|"declined"|"expired"
+- createdAt
+- expiresAt
+
+/therapistNotes/{noteId}   (Level 3 later, async only)
+- therapistId
+- uid
+- sessionId (optional)
+- createdAt
+- language
+- noteText (short)
+- suggestedExerciseId (optional)
+
+-------------------------------------------------------
+2) PERMISSIONS (CRITICAL)
+-------------------------------------------------------
+
+- Couple owns their data.
+- Therapist sees ONLY:
+  - couples that linked to them
+  - sharedSummaries documents belonging to those couples
+- Therapist cannot see sessions raw answers by default.
+- Couple can revoke at any time:
+  - Set linkedTherapist.status = "revoked"
+  - Disable therapist access immediately via rules (therapist reads check status)
+
+-------------------------------------------------------
+3) FIRESTORE SECURITY RULES
+-------------------------------------------------------
+
+Write Firestore rules:
+- users: read/write only by same uid
+- couples: read/write only by same uid
+- sessions: read/write only by same uid
+- sharedSummaries:
+   - owner uid can create/read their own
+   - therapist can read only if sharedSummaries.therapistId == request.auth.uid AND couple is currently linked
+- therapists:
+   - therapist can read their own therapist doc
+- therapistNotes:
+   - therapist can create notes for linked couples ONLY (later)
+   - couple can read notes about them
+
+IMPORTANT:
+Use custom claims for therapist accounts OR store therapist accounts as Firebase Auth users with a therapists/{uid} doc.
+MVP approach:
+- Therapist logs in with email/password (Auth) and has therapists/{uid} doc.
+
+-------------------------------------------------------
+4) UX FLOW (COUPLE SIDE)
+-------------------------------------------------------
+
+Add a new screen: Settings -> "Therapist Collaboration"
+
+Screen states:
+A) Not linked:
+- CTA: "Add my therapist"
+- Option 1: Enter therapist email
+- Option 2: Choose from list (placeholder)
+
+B) Pending invite:
+- Show therapistEmail + status pending
+- Button: "Cancel invite"
+
+C) Linked:
+- Show therapist name/email
+- Share Level selector:
+  - Level 1 (Summary only) (recommended default)
+  - Level 2 (Patterns) (upgrade later)
+  - Level 3 (Therapist notes) (locked for later)
+- Toggle: allowTherapistNotes (locked premium later)
+- Button: "Revoke access"
+
+After each session end:
+Show screen: "Session Complete"
+Add button: 🤝 "Share with my therapist"
+Tap -> share modal:
+- Choose what to share (checkboxes)
+  - Topic
+  - Avg/Peak dB
+  - Needs detected
+  - Closure summary
+- Generate clean summary (NO raw answers)
+- Confirm -> creates sharedSummaries doc
+
+-------------------------------------------------------
+5) UX FLOW (THERAPIST DASHBOARD)
+-------------------------------------------------------
+
+Therapist web dashboard (simple, separate route/app or separate tab):
+- Auth required
+- Home:
+  - List of linked couples (by partner names)
+  - Each shows last shared summary date + “Open”
+- Couple detail page:
+  - Level 1 summaries list (most recent first)
+  - Level 2 patterns block (if enabled)
+  - Optional “Leave a note” (Level 3 later, async)
+
+Keep it minimal, modern.
+
+-------------------------------------------------------
+6) SUMMARY GENERATION ENGINE (LEVEL 1)
+-------------------------------------------------------
+
+Create a server-side function:
+Cloud Function: POST /shareSummary
+
+Inputs:
+- sessionId
+- therapistEmail (optional) or therapistId
+- shareLevel (1|2)
+- selectedFields: { topic, decibels, needs, closure } booleans
+- language (he|en)
+
+Processing:
+- Verify auth token (must be logged in)
+- Load couples/{uid} and sessions/{sessionId}
+- Ensure session.uid == uid
+- Ensure linkedTherapist.status == "linked" OR create invite if email is new
+- Build Level 1 cleanSummaryText WITHOUT raw answers.
+Rules:
+- No direct quotes
+- No insults
+- No blaming language
+- Focus on patterns and needs
+
+Output example (he):
+"עלו נושאים סביב גבולות וזמן משותף. הייתה עלייה בעומס רגשי. הצורך המרכזי שחזר: הערכה והקשבה. סגירה: חלקית."
+
+Output example (en):
+"Topics around boundaries and shared time came up. Emotional load increased. Recurring need: appreciation and being heard. Closure: partial."
+
+Store in sharedSummaries/{shareId}
+
+-------------------------------------------------------
+7) PATTERNS ENGINE (LEVEL 2)
+-------------------------------------------------------
+
+Cloud Function: POST /buildPatterns
+
+Inputs:
+- uid (implicit from token)
+- rangeDays (default 30)
+- language
+
+Processing:
+- Query sessions for uid within range
+- Aggregate:
+  - recurringTopics counts (from sessions.derived.topicTags)
+  - recurringNeeds counts (from sessions.derived.needs)
+  - peak trend (avg of peak over time)
+  - common escalation triggers (from derived tags)
+
+Store result in:
+couples/{uid}.derivedPatterns (or a separate doc patterns/{uid})
+
+Therapist sees only if shareLevel >= 2.
+
+-------------------------------------------------------
+8) LOCALIZATION
+-------------------------------------------------------
+
+Add i18n keys in /locales/en.json and /locales/he.json for:
+- Therapist Collaboration
+- Add therapist
+- Invite sent / Linked / Revoked
+- Share with therapist
+- Share level explanations
+- Confirm share modal
+
+NO hardcoded UI text.
+
+-------------------------------------------------------
+9) IMPORTANT SAFETY COPY (IN APP)
+-------------------------------------------------------
+
+Add a short disclaimer (he+en) on Therapist Collaboration screen:
+
+HE:
+"האפליקציה אינה טיפול בזמן אמת ואינה מוקד חירום. שיתוף עם מטפל הוא שיתוף תובנות וסיכומים בלבד, לפי בחירתך."
+
+EN:
+"This app is not real-time therapy and not an emergency service. Sharing with a therapist means sharing insights and clean summaries only, under your control."
+
+-------------------------------------------------------
+10) DELIVERABLES
+-------------------------------------------------------
+
+Deliver:
+- Firestore schema implementation (stores + types)
+- Cloud Functions:
+  - /shareSummary
+  - /buildPatterns
+- Security rules
+- Couple UI screens + share modal after session
+- Therapist dashboard MVP (web) with auth and read-only summaries
+- Setup instructions
+
+BEGIN IMPLEMENTATION NOW.

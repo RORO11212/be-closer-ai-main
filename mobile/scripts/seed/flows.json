@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "flowId": "live_conflict_v1",
+      "startStepId": "s1",
+      "steps": [
+        {
+          "stepId": "s1",
+          "questionId": "emotion_now",
+          "next": [{ "when": { "any": true }, "goTo": "s2" }]
+        },
+        {
+          "stepId": "s2",
+          "questionId": "heat_scale",
+          "next": [
+            { "when": { "eq": 5 }, "goTo": "break_trigger" },
+            { "when": { "any": true }, "goTo": "s3" }
+          ]
+        },
+        {
+          "stepId": "s3",
+          "questionId": "trigger_point",
+          "next": [{ "when": { "any": true }, "goTo": "s4" }]
+        },
+        {
+          "stepId": "s4",
+          "questionId": "need_underneath",
+          "next": [{ "when": { "any": true }, "goTo": "end" }]
+        }
+      ]
+    }
+  ]
+}

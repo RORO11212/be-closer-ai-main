@@ -1,0 +1,320 @@
+START FULL PRODUCT DESIGN + LEGAL + BRAND UPGRADE
+
+PROJECT NAME:
+Be Closer AI
+
+PRODUCT TYPE:
+Premium AI-powered relationship communication and conflict guidance mobile app.
+
+CORE GOAL:
+Transform the app into a world-class premium emotional AI product with:
+
+• Outstanding UI/UX
+• Strong branding identity
+• Therapeutic emotional safety experience
+• Enterprise-grade legal protection
+• App Store & Play Store compliance
+• Production-quality design system
+
+⸻
+
+BRAND IDENTITY — Be Closer AI
+
+Brand Personality:
+• Intelligent
+• Emotionally safe
+• Premium
+• Trustworthy
+• Modern AI assistant
+• Calm but confident
+
+Tone:
+Supportive, neutral, non-judgmental, human-like, safe.
+
+Create brand styling consistent across entire app.
+
+⸻
+
+PREMIUM DESIGN SYSTEM REQUIREMENTS
+
+Create a full centralized design system:
+
+/src/theme
+
+Must include:
+
+colors.ts
+gradients.ts
+spacing.ts
+radius.ts
+typography.ts
+animations.ts
+shadows.ts
+
+⸻
+
+COLOR PALETTE (MANDATORY)
+
+Primary AI Indigo:
+#3B4CCA
+
+Emotional Teal:
+#2FB8A6
+
+Premium Accent Gold:
+#F4B942
+
+Danger Soft Red:
+#FF5A5F
+
+Background Dark Premium:
+#0F1226
+
+Surface Card:
+#1A1F3A
+
+Text Primary:
+#FFFFFF
+
+Text Secondary:
+#A0A6C3
+
+⸻
+
+BUTTON SYSTEM
+
+Create AIButton component.
+
+Variants:
+• Primary gradient
+• Secondary outline
+• Ghost
+• Danger
+
+Specifications:
+• Height 52px
+• Radius 18px
+• Gradient Primary (#3B4CCA → #2FB8A6)
+• Press scale animation
+• Glow shadow
+• Loading state
+• Disabled state
+
+⸻
+
+CARD SYSTEM
+
+Create AICard component.
+
+Requirements:
+• Surface background
+• Radius 20px
+• Premium soft shadow
+• Optional gradient border
+• Animated feedback
+
+⸻
+
+HEAT METER SIGNATURE DESIGN
+
+Redesign into premium animated circular meter.
+
+Must include:
+• Pulse animation
+• Glow color change based on escalation level
+• Smooth transitions
+• Optional subtle haptic feedback
+
+⸻
+
+MODAL SYSTEM
+
+Create AIModal component.
+
+• Background blur
+• Slide-up animation
+• Emotional calming UI
+• Accessibility compliant
+
+⸻
+
+NAVIGATION DESIGN
+
+• Glass-style bottom tabs
+• Minimal AI-style header
+• Progress step bars for sessions
+
+⸻
+
+ANIMATION SYSTEM
+
+Use react-native-reanimated.
+
+Implement:
+• Screen fade transitions
+• Button press animations
+• AI pulse glow
+• Modal slide transitions
+• Progress animations
+
+⸻
+
+AI EXPERIENCE DESIGN
+
+Replace generic loaders with emotional AI messages.
+
+Examples:
+“Analyzing communication patterns…”
+“Building personalized guidance…”
+
+⸻
+
+CONSISTENCY RULE
+
+All screens MUST use centralized UI components.
+
+No inline raw styling allowed.
+
+⸻
+
+LOGO + BRAND PRESENTATION
+
+Create in-app logo and splash concept for:
+
+Be Closer AI
+
+Style:
+• Modern AI emotional brand
+• Clean typography
+• Subtle glow or gradient effect
+
+⸻
+
+LEGAL PROTECTION REQUIREMENTS (CRITICAL)
+
+Add complete legal safety layer inside the app.
+	1.	DISCLAIMER SCREEN (Required at onboarding)
+
+User must explicitly accept:
+
+• App is NOT therapy
+• App is NOT emergency support
+• App is NOT medical or mental health treatment
+• App provides educational and self-guidance tools only
+• Users remain responsible for decisions
+• App does not replace licensed therapists
+
+Must require checkbox acceptance before using app.
+
+⸻
+
+	2.	SAFETY ESCALATION DISCLAIMER
+
+If system detects extreme escalation or emotional risk:
+
+Display safety notice encouraging:
+• Pausing conversation
+• Contacting professional help
+• Emergency services when appropriate
+
+⸻
+
+	3.	LIABILITY LIMITATION
+
+Add Terms of Use screen including:
+
+• Limitation of liability clause
+• No guarantee of outcomes
+• AI may generate incorrect guidance
+• Use at user’s own discretion
+
+⸻
+
+	4.	PRIVACY PROTECTION
+
+Add Privacy screen clearly explaining:
+
+• No raw audio storage
+• Only decibel metrics and user-entered text stored
+• Data can be deleted by user
+• Secure Firebase storage
+• AI processing occurs via secure server only
+
+Include:
+“Delete all my data” feature.
+
+⸻
+
+	5.	THERAPIST COLLABORATION LEGAL LIMIT
+
+When therapist sharing features exist:
+
+Clearly state:
+• Therapist does NOT monitor live conflicts
+• Shared summaries only
+• Therapist is not responsible for real-time outcomes
+
+⸻
+
+APP STORE COMPLIANCE
+
+Ensure compliance with:
+
+• Apple mental health app policies
+• Google health data disclosure policies
+• AI transparency requirements
+• Data deletion requirements
+• User consent flows
+
+⸻
+
+ACCESSIBILITY REQUIREMENTS
+
+Implement:
+
+• High contrast support
+• Large tap targets
+• Screen reader labels
+• Motion reduction support
+• Clear readable typography
+
+⸻
+
+DATA ETHICS REQUIREMENTS
+
+Ensure:
+• No manipulative dark patterns
+• No emotional exploitation
+• Clear opt-in consent for AI features
+
+⸻
+
+PERFORMANCE REQUIREMENTS
+
+App must remain:
+
+• Smooth during live sessions
+• No frame drops from animations
+• Efficient rendering for meters and overlays
+
+⸻
+
+OUTPUT REQUIREMENTS
+
+Deliver:
+
+• Fully upgraded premium UI across entire app
+• Integrated branding for Be Closer AI
+• Legal screens implemented and enforced
+• Safety escalation flows
+• Accessible design
+• Production-ready design system
+• README documenting design + legal architecture
+
+⸻
+
+IMPORTANT FINAL RULE
+
+The result must feel like a world-class premium AI emotional communication product ready for App Store submission.
+
+BEGIN FULL IMPLEMENTATION.

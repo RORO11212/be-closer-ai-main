@@ -1,0 +1,240 @@
+PROMPT #8 — Session “Topic + Needs + Triggers” (Content-Driven) + Clean Summaries Inputs (HE/EN)
+
+GOAL:
+Upgrade the app so every conflict session has:
+1) A structured “Session Setup” (topic + intent + boundaries)
+2) A lightweight, content-driven tagging system for Needs + Triggers (no raw blame text)
+3) Better data to feed the AI guidance + therapist summaries (Level 1/2)
+4) Full i18n (he/en), no hardcoded text
+
+IMPORTANT:
+- Still NOT therapy in real-time.
+- No raw audio storage.
+- Store only user-selected tags + short optional notes with strict max length.
+
+-------------------------------------------------------
+A) UX — NEW FLOW BEFORE “Live Conflict Mode”
+-------------------------------------------------------
+
+When user taps “Start Conflict Mode”:
+Route to a new screen first:
+
+Screen: SessionSetupScreen (Step-based, 60–90 seconds total)
+Steps (content-driven from JSON):
+1) Pick Topic (single select)
+2) Pick Goal/Intent (single select)
+3) Pick “What we must avoid” (multi select)
+4) Pick “What I need right now” (needs) (multi select)
+5) Pick “Common triggers for us” (triggers) (multi select)
+6) Optional: “One-sentence context” (max 140 chars) – NOT shown to therapist by default
+
+Then:
+Button: “Begin Live Session”
+→ Creates session doc with the selected structured fields
+→ Navigates to LiveConflictModeScreen (decibel meter)
+
+Add an option in Settings:
+- “Skip setup next time” toggle (default OFF). If ON, allow quick start but still allow adding tags later.
+
+-------------------------------------------------------
+B) DATA MODEL UPDATES (Firestore)
+-------------------------------------------------------
+
+Update /sessions/{sessionId} schema:
+
+/sessions/{sessionId}
+- uid
+- startedAt
+- endedAt
+- language
+- avgLevel
+- peakLevel
+- timeInHigh
+- timeInDangerous
+- breakCount
+- answers: [{ stepId, questionId, value, createdAt }]
+
+ADD:
+- setup: {
+    topicId: string,
+    goalId: string,
+    avoidIds: string[],
+    needIds: string[],
+    triggerIds: string[],
+    optionalContext?: string (max 140)
+  }
+
+ADD derived fields used for summaries:
+- derived: {
+    topicTags: string[],      // mapped from topicId
+    needs: string[],          // mapped to readable labels for the chosen language at time of session
+    triggers: string[],       // mapped labels
+    closureQuality: "none"|"partial"|"good"
+  }
+
+Important:
+- store IDs (topicId etc.) as source of truth
+- store derived labels snapshot for the session language for easy reporting
+
+-------------------------------------------------------
+C) CONTENT-DRIVEN JSON CONFIG (REMOTE)
+-------------------------------------------------------
+
+Add new remote JSON file:
+ /content/session_setup.json
+
+This file defines the selectable content in BOTH languages using i18n keys OR inline bilingual strings.
+
+Recommended structure:
+
+{
+  "version": 1,
+  "topics": [
+    { "id": "topic_time_together", "label": { "en": "Shared time", "he": "זמן משותף" } },
+    { "id": "topic_boundaries", "label": { "en": "Boundaries", "he": "גבולות" } },
+    { "id": "topic_money", "label": { "en": "Money", "he": "כסף" } },
+    { "id": "topic_family", "label": { "en": "Family", "he": "משפחה" } },
+    { "id": "topic_chores", "label": { "en": "Responsibilities", "he": "אחריות/מטלות" } },
+    { "id": "topic_trust", "label": { "en": "Trust", "he": "אמון" } },
+    { "id": "topic_intimacy", "label": { "en": "Intimacy", "he": "קרבה" } },
+    { "id": "topic_communication_style", "label": { "en": "How we talk", "he": "איך אנחנו מדברים" } }
+  ],
+  "goals": [
+    { "id": "goal_understand", "label": { "en": "Understand each other", "he": "להבין אחד את השנייה" } },
+    { "id": "goal_decide", "label": { "en": "Make a decision", "he": "לקבל החלטה" } },
+    { "id": "goal_apology", "label": { "en": "Repair / Apologize", "he": "תיקון / התנצלות" } },
+    { "id": "goal_boundary", "label": { "en": "Set a boundary", "he": "להציב גבול" } },
+    { "id": "goal_reset", "label": { "en": "Reset and calm down", "he": "להירגע ולהתאפס" } }
+  ],
+  "avoids": [
+    { "id": "avoid_interrupting", "label": { "en": "Interrupting", "he": "להפריע" } },
+    { "id": "avoid_sarcasm", "label": { "en": "Sarcasm", "he": "ציניות" } },
+    { "id": "avoid_name_calling", "label": { "en": "Insults / name-calling", "he": "עלבונות" } },
+    { "id": "avoid_absolute_words", "label": { "en": "Always/never statements", "he": "תמיד/אף פעם" } },
+    { "id": "avoid_threats", "label": { "en": "Threats", "he": "איומים" } }
+  ],
+  "needs": [
+    { "id": "need_appreciation", "label": { "en": "Appreciation", "he": "הערכה" } },
+    { "id": "need_be_heard", "label": { "en": "To be heard", "he": "שיקשיבו לי" } },
+    { "id": "need_respect", "label": { "en": "Respect", "he": "כבוד" } },
+    { "id": "need_safety", "label": { "en": "Emotional safety", "he": "ביטחון רגשי" } },
+    { "id": "need_clarity", "label": { "en": "Clarity", "he": "בהירות" } },
+    { "id": "need_space", "label": { "en": "Space / pause", "he": "מרחב / הפסקה" } }
+  ],
+  "triggers": [
+    { "id": "trigger_criticism", "label": { "en": "Feeling criticized", "he": "תחושת ביקורת" } },
+    { "id": "trigger_disrespect", "label": { "en": "Disrespectful tone", "he": "טון לא מכבד" } },
+    { "id": "trigger_not_seen", "label": { "en": "Feeling unseen", "he": "תחושת חוסר משמעות" } },
+    { "id": "trigger_time_pressure", "label": { "en": "Time pressure", "he": "לחץ זמן" } },
+    { "id": "trigger_old_wounds", "label": { "en": "Old wounds touched", "he": "נגיעה בפצעים" } }
+  ],
+  "limits": {
+    "maxOptionalContextLen": 140,
+    "maxMultiSelect": 5
+  }
+}
+
+Store it in Firestore contentConfigs with versioning:
+contentConfigs/session_setup_v1
+
+Add JSON schema validation for this file.
+
+-------------------------------------------------------
+D) IMPLEMENTATION DETAILS (APP)
+-------------------------------------------------------
+
+1) Add ContentLoader support to fetch session_setup.json
+- cache locally
+- fallback to bundled default file if remote invalid/unavailable
+
+2) Create SessionSetupScreen:
+- uses session_setup.json
+- uses i18n for UI strings, and uses label from JSON for options
+- supports RTL for Hebrew
+- multi-select chips for needs/triggers/avoids with maxMultiSelect
+- optionalContext input with counter
+
+3) Create session doc BEFORE Live mode:
+- create sessions/{sessionId} with:
+  uid, startedAt, language,
+  setup: {...ids, optionalContext},
+  derived: { topicTags: [topicId], needs: [labels], triggers: [labels], closureQuality:"none" }
+- then navigate to LiveConflictMode passing sessionId
+
+4) Add “Edit Setup” from Profile or Session Details:
+- Profile screen:
+  - last session quick link
+- History -> SessionDetail screen:
+  - button “Edit session tags”
+  - allow editing setup IDs and update derived labels
+  - do NOT allow editing decibel metrics, only setup fields
+  - record updatedAt
+
+-------------------------------------------------------
+E) THERAPIST SHARING INTEGRATION (CONNECT TO PROMPT #7)
+-------------------------------------------------------
+
+Update /shareSummary Cloud Function:
+When building Level 1 summary:
+- Use sessions.setup + sessions.derived (topic/needs/triggers)
+- Never include optionalContext by default
+- Only include optionalContext if user checks “Include one-sentence context” checkbox
+
+Level 1 Summary should include:
+- Topic label
+- Avg/Peak db
+- Needs selected
+- Triggers selected (optional)
+- ClosureQuality
+
+Example HE:
+"נושא: זמן משותף. ממוצע דציבלים: 38, שיא: 71. צרכים מרכזיים: הערכה, שיקשיבו לי. טריגרים: טון לא מכבד, נגיעה בפצעים. סגירה: חלקית."
+
+Example EN:
+"Topic: Shared time. Avg dB: 38, Peak: 71. Needs: appreciation, being heard. Triggers: disrespectful tone, old wounds touched. Closure: partial."
+
+Level 2 patterns later will aggregate these IDs.
+
+-------------------------------------------------------
+F) LOCALIZATION (HE/EN)
+-------------------------------------------------------
+
+Add i18n keys (both languages):
+- sessionSetup.title
+- sessionSetup.step.topic
+- sessionSetup.step.goal
+- sessionSetup.step.avoid
+- sessionSetup.step.needs
+- sessionSetup.step.triggers
+- sessionSetup.step.context
+- sessionSetup.beginLive
+- sessionSetup.skipNextTime
+- sessionSetup.editTags
+- sessionSetup.maxSelected
+
+No hardcoded strings.
+
+-------------------------------------------------------
+G) VALIDATION + TESTS
+-------------------------------------------------------
+
+Add tests:
+1) Validate session_setup.json schema
+2) Ensure maxMultiSelect enforced
+3) Ensure session doc created with setup + derived
+4) Ensure shareSummary uses derived labels and does not leak raw answers
+
+-------------------------------------------------------
+H) DELIVERABLES
+-------------------------------------------------------
+
+Deliver:
+- /content/session_setup.json sample + schema validation
+- SessionSetupScreen + navigation integration
+- Firestore updates to sessions
+- Edit tags flow (SessionDetail)
+- i18n updates (he/en)
+- Updated shareSummary usage of these fields
+- Setup instructions + where to edit content remotely
+
+BEGIN IMPLEMENTATION NOW, DO NOT TOUCH OTHER FEATURES UNTIL THIS IS WORKING END-TO-END.

@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "q_topic",
+      "text_key": "flow.q_topic",
+      "type": "text",
+      "required": true,
+      "category": "identification"
+    },
+    {
+      "id": "q_emotion",
+      "text_key": "flow.q_emotion",
+      "type": "single_select",
+      "options_key": "flow.q_emotion_options",
+      "required": true,
+      "category": "emotional"
+    },
+    {
+      "id": "q_intensity",
+      "text_key": "flow.q_intensity",
+      "type": "scale",
+      "min": 1,
+      "max": 10,
+      "required": true,
+      "category": "measurement"
+    },
+    {
+      "id": "q_heard",
+      "text_key": "flow.q_heard",
+      "type": "yesno",
+      "required": true,
+      "category": "reflection"
+    },
+    {
+      "id": "q_partner_feeling",
+      "text_key": "flow.q_partner_feeling",
+      "type": "text",
+      "required": true,
+      "category": "empathy"
+    },
+    {
+      "id": "q_need",
+      "text_key": "flow.q_need",
+      "type": "single_select",
+      "options_key": "flow.q_need_options",
+      "required": true,
+      "category": "needs"
+    },
+    {
+      "id": "q_deescalate",
+      "text_key": "flow.q_deescalate",
+      "type": "text",
+      "required": true,
+      "category": "resolution"
+    },
+    {
+      "id": "q_commitment",
+      "text_key": "flow.q_commitment",
+      "type": "text",
+      "required": true,
+      "category": "commitment"
+    }
+  ]
+}

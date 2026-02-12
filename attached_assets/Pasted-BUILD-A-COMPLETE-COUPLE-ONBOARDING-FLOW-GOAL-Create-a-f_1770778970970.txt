@@ -1,0 +1,154 @@
+BUILD A COMPLETE COUPLE ONBOARDING FLOW
+
+GOAL
+Create a first-time setup experience where couples create a shared relationship profile before using the app.
+
+This onboarding must run automatically for first-time users and must be skippable only after completion.
+
+⸻
+
+DATA MODEL REQUIREMENTS
+
+Create a Firestore collection:
+
+couples
+
+Each couple document must include:
+	•	partnerAName
+	•	partnerBName
+	•	partnerAGender
+	•	partnerBGender
+	•	relationshipLength (optional)
+	•	communicationStyleTags (array)
+	•	conflictSensitivityLevel
+	•	onboardingCompleted
+	•	createdAt
+
+Each user must be linked to a coupleId.
+
+⸻
+
+ONBOARDING FLOW SCREENS
+
+Step 1 – Welcome Screen
+Explain that the app is designed for two partners to use together.
+
+Soft emotional UX tone.
+
+⸻
+
+Step 2 – Partner Names
+Collect:
+
+Partner A Name
+Partner B Name
+
+Allow optional nickname usage.
+
+⸻
+
+Step 3 – Gender Selection
+For each partner allow:
+
+Male
+Female
+Prefer not to say
+Custom text option
+
+Store values safely and flexibly.
+
+⸻
+
+Step 4 – Relationship Basics (Optional but Recommended)
+
+Relationship duration selector:
+	•	Less than 1 year
+	•	1–3 years
+	•	3–7 years
+	•	7+ years
+
+⸻
+
+Step 5 – Communication Style Questions
+
+Create 3–5 lightweight questions such as:
+
+“When conflicts happen, you usually:”
+	•	Shut down
+	•	Talk loudly
+	•	Need space
+	•	Want immediate resolution
+
+Store answers as tags array.
+
+⸻
+
+Step 6 – Conflict Sensitivity Setup
+
+Ask:
+
+“How intense do your conflicts usually get?”
+
+Use slider or options:
+Low / Medium / High
+
+Store as numeric or enum.
+
+⸻
+
+Step 7 – Completion Screen
+
+Confirm couple profile created.
+Save onboardingCompleted = true.
+Navigate to main dashboard.
+
+⸻
+
+UX REQUIREMENTS
+	•	Calm premium design matching current UI
+	•	Progress indicator across onboarding steps
+	•	Back navigation allowed
+	•	Smooth screen transitions
+	•	Friendly emotional tone
+
+⸻
+
+LOGIC REQUIREMENTS
+
+If onboardingCompleted == false
+Automatically show onboarding before dashboard.
+
+⸻
+
+LOCALIZATION
+
+All onboarding text must use i18n.
+Support Hebrew and English.
+Follow device language automatically.
+
+⸻
+
+VALIDATION
+	•	Names cannot be empty
+	•	Gender must be selected
+	•	Couple record must be created before entering app
+
+⸻
+
+FIRESTORE RULES
+
+Ensure users can only read/write their own couple document.
+
+⸻
+
+OUTPUT REQUIREMENTS
+	•	Fully functional onboarding navigation flow
+	•	Firestore integration
+	•	Clean modular folder structure
+	•	Reusable form components
+
+⸻
+
+IMPORTANT
+Do NOT modify existing session or decibel logic.
+Add onboarding as a new feature only.

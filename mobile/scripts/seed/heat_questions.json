@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "cooldowns": { "low": 60, "mid": 45, "high": 25 },
+  "bands": {
+    "low": {
+      "interventions": [
+        { "id": "low_reflect_1", "questionId": "low_feeling_word", "priority": 1 },
+        { "id": "low_intent_1", "questionId": "low_intent", "priority": 2 }
+      ]
+    },
+    "mid": {
+      "interventions": [
+        { "id": "mid_need_1", "questionId": "mid_need_now", "priority": 1 },
+        { "id": "mid_rephrase_1", "questionId": "mid_rephrase", "priority": 2 }
+      ]
+    },
+    "high": {
+      "interventions": [
+        { "id": "high_pause_1", "questionId": "high_pause_ack", "priority": 1 },
+        { "id": "high_boundary_1", "questionId": "high_boundary_request", "priority": 2 }
+      ]
+    }
+  }
+}

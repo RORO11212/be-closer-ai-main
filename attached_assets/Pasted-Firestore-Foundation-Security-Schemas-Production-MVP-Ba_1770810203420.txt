@@ -1,0 +1,221 @@
+Firestore Foundation + Security + Schemas (Production MVP Base)
+
+Build the production-ready Firestore foundation for the Couple Conflict Coach (Expo React Native + Firebase).
+This task is ONLY about: Firestore schema, security rules, indexes, and minimal helper utilities.
+Do NOT build new UI flows beyond a small “Dev Diagnostics” screen (optional) for verification.
+
+GOALS
+	1.	Define all Firestore collections and document schemas required for the app roadmap (sessions, reports, therapist sharing).
+	2.	Implement strict Firestore Security Rules with least-privilege access.
+	3.	Add recommended composite indexes (documented).
+	4.	Provide minimal TypeScript types + Firestore helper functions to read/write these documents safely.
+	5.	Provide a short “verification checklist” to confirm everything works on Expo Go.
+
+IMPORTANT CONSTRAINTS
+	•	No raw audio is ever stored.
+	•	Store only numeric voice metrics and user-entered short text fields.
+	•	Do NOT use localStorage for critical profile data. Firestore is the source of truth.
+	•	Assume: shared single-phone usage (one authenticated user controls a couple profile).
+
+A) REQUIRED COLLECTIONS & SCHEMAS (Firestore)
+	1.	users/{uid}
+Fields:
+
+	•	email: string
+	•	displayName?: string
+	•	language: “he” | “en”
+	•	onboardingCompleted: boolean
+	•	createdAt: Timestamp
+	•	updatedAt: Timestamp
+	•	subscription?: { status: “free” | “premium”; expiresAt?: Timestamp }
+
+	2.	couples/{uid}  (shared-phone couple profile)
+Fields:
+
+	•	partnerA: { name: string; gender: “male” | “female” | “other” | “prefer_not” | “custom”; customGenderText?: string }
+	•	partnerB: { name: string; gender: same enum; customGenderText?: string }
+	•	relationshipDuration?: “lt_1” | “1_3” | “3_7” | “7_plus”
+	•	communicationStyleTags?: string[]  (e.g. [“shut_down”,“talk_loud”,“need_space”,“resolve_fast”])
+	•	conflictSensitivity?: “low” | “medium” | “high”
+	•	updatedAt: Timestamp
+	•	createdAt: Timestamp
+
+	3.	sessions/{sessionId}
+Fields:
+
+	•	uid: string (owner uid)
+	•	language: “he” | “en”
+	•	startedAt: Timestamp
+	•	endedAt?: Timestamp
+	•	durationSeconds?: number
+	•	heatState?: “calm” | “rising” | “high” | “dangerous”
+	•	avgLevel?: number
+	•	peakLevel?: number
+	•	timeInHigh?: number
+	•	timeInDangerous?: number
+	•	breakCount?: number
+	•	lastStepId?: string
+	•	answers?: Array<{ stepId: string; questionId: string; type: “text” | “single” | “multi” | “scale”; value: any; ts: Timestamp }>
+	•	createdAt: Timestamp
+	•	updatedAt: Timestamp
+Notes:
+	•	Never store raw audio. Only metrics + user inputs.
+
+	4.	reports/{reportId}
+Fields:
+
+	•	uid: string
+	•	sessionId: string
+	•	mode: “live_guidance” | “end_report”
+	•	language: “he” | “en”
+	•	payload: object (STRICT JSON from AI schema)
+	•	createdAt: Timestamp
+
+	5.	contentConfigs/{docId}  (remote JSON content)
+Docs:
+
+	•	question_bank
+	•	flows
+	•	scoring_rules
+	•	repair_tasks
+	•	ai_report_schema
+	•	app_config
+Each doc fields:
+	•	version: number
+	•	json: object
+	•	updatedAt: Timestamp
+	•	updatedBy?: string
+
+	6.	therapistInvites/{inviteId}
+Fields:
+
+	•	uid: string (couple owner)
+	•	therapistEmail: string
+	•	status: “pending” | “accepted” | “revoked”
+	•	permissions: { shareSummaries: boolean; sharePatterns: boolean; allowAsyncFeedback: boolean }
+	•	createdAt: Timestamp
+	•	updatedAt: Timestamp
+
+	7.	therapistShares/{shareId}
+Fields:
+
+	•	uid: string (owner)
+	•	therapistEmail: string
+	•	therapistId?: string (if therapist has account later)
+	•	sessionId: string
+	•	shareLevel: “level1_summary” | “level2_patterns”
+	•	summaryObject: {
+topic?: string,
+avgLevel?: number,
+peakLevel?: number,
+recurringNeeds?: string[],
+closureStatus?: “closed” | “partial” | “none”,
+aiCleanSummary?: string
+}
+	•	createdAt: Timestamp
+
+	8.	couplePatterns/{uid}
+Fields:
+
+	•	uid: string
+	•	recurringTopics?: Array<{ topic: string; count: number }>
+	•	triggerMoments?: Array<{ trigger: string; count: number }>
+	•	recurringNeeds?: Array<{ need: string; count: number }>
+	•	intensityTrends?: { weeklyFrequency?: number; avgLevel7d?: number; peakLevel7d?: number }
+	•	updatedAt: Timestamp
+
+	9.	therapistFeedback/{feedbackId} (optional for later but define schema now)
+Fields:
+
+	•	uid: string
+	•	therapistEmail: string
+	•	sessionId: string
+	•	feedbackText: string (short)
+	•	exerciseSuggestion?: string (short)
+	•	reflectionQuestion?: string (short)
+	•	createdAt: Timestamp
+
+	10.	knowledgeQuestions/{questionId} (content store for the 31 Q&A)
+Fields:
+
+	•	category: string
+	•	question: { he: string; en: string }
+	•	expertAnswer: { he: string; en: string }
+	•	tags?: string[]
+	•	riskLevel?: “low” | “medium” | “high”
+	•	createdAt: Timestamp
+
+B) SECURITY RULES (CRITICAL)
+Implement Firestore rules with least privilege:
+
+Rules requirements:
+	1.	Only authenticated users can read/write their own docs:
+
+	•	users/{uid} only by uid
+	•	couples/{uid} only by uid
+	•	sessions documents only where sessions.uid == request.auth.uid
+	•	reports only where reports.uid == request.auth.uid
+	•	couplePatterns only where uid == request.auth.uid
+
+	2.	contentConfigs is read-only for authenticated users; write only allowed for admin (placeholder rule using a boolean claim):
+
+	•	allow write if request.auth.token.admin == true
+
+	3.	therapistInvites and therapistShares:
+
+	•	only owner (uid) can create/update/revoke
+	•	therapist access:
+For MVP, therapist does NOT get direct Firestore access unless they have an account.
+So:
+	•	therapistInvites/shares readable only by owner for now.
+(We’ll open therapist access later with proper therapist accounts + custom claims.)
+
+	4.	Validate shape & limit size:
+
+	•	deny writes if large text or unexpected fields
+	•	deny sessions.answers > reasonable length (e.g. max 200 answers)
+	•	deny fields not in schema (use rules map checks where feasible)
+
+C) INDEXES
+Document recommended indexes to support:
+	•	sessions query by uid ordered by startedAt desc
+	•	reports query by uid ordered by createdAt desc
+	•	therapistShares query by uid ordered by createdAt desc
+Add them to documentation (and if project uses firebase.json indexes file, generate it).
+
+D) TYPESCRIPT TYPES + HELPERS
+Add TS types/interfaces for:
+UserDoc, CoupleDoc, SessionDoc, ReportDoc, ContentConfigDoc, InviteDoc, ShareDoc, PatternDoc, KnowledgeQuestionDoc.
+
+Add helper functions (minimal, clean):
+	•	getUser(uid), upsertUser(uid, patch)
+	•	getCouple(uid), upsertCouple(uid, patch)
+	•	createSession(uid, language), updateSession(sessionId, patch), endSession(sessionId, patch)
+	•	saveReport(uid, sessionId, mode, language, payload)
+	•	getLatestContentConfig(docId)
+Ensure these use Firestore Timestamp correctly.
+
+E) DEV VERIFICATION (REQUIRED)
+Provide a checklist:
+	1.	After signup, users/{uid} created
+	2.	Couple doc can be created and read
+	3.	Session doc can be created, updated, ended
+	4.	Query sessions list by uid works
+	5.	Reports can be saved and retrieved
+	6.	contentConfigs readable
+	7.	Rules block cross-user access (attempt to read another uid should fail)
+
+OPTIONAL (Helpful):
+Add a “Dev Diagnostics” screen in the Expo app that shows:
+	•	auth uid
+	•	whether user doc exists
+	•	whether couple doc exists
+	•	ability to create a test session + write a report
+
+DELIVERABLES
+	•	Updated Firestore rules file
+	•	TS types + helpers
+	•	Index documentation or indexes config
+	•	Short README section: “Firestore setup + rules deploy + verification steps”
+
+DO NOT start building new product features in this task.

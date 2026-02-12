@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "session": {
+    "max_duration_minutes": 30,
+    "decibel_sample_interval_ms": 500,
+    "break_duration_seconds": 60,
+    "min_questions": 4
+  },
+  "free_tier": {
+    "sessions_per_month": 5,
+    "report_type": "basic",
+    "history_days": 7
+  },
+  "premium_tier": {
+    "sessions_per_month": -1,
+    "report_type": "full",
+    "history_days": -1
+  }
+}

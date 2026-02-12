@@ -1,0 +1,178 @@
+{
+  "version": 2,
+  "questions": [
+    {
+      "questionId": "emotion_now",
+      "type": "single",
+      "text": {
+        "he": "מה אתה מרגיש עכשיו?",
+        "en": "What are you feeling right now?"
+      },
+      "helperText": {
+        "he": "בחר את הרגש הדומיננטי ביותר כרגע",
+        "en": "Choose the most dominant feeling at this moment"
+      },
+      "choices": [
+        { "value": "angry", "label": { "he": "כועס", "en": "Angry" } },
+        { "value": "hurt", "label": { "he": "פגוע", "en": "Hurt" } },
+        { "value": "frustrated", "label": { "he": "מתוסכל", "en": "Frustrated" } },
+        { "value": "sad", "label": { "he": "עצוב", "en": "Sad" } },
+        { "value": "calm", "label": { "he": "רגוע", "en": "Calm" } }
+      ],
+      "validation": { "required": true }
+    },
+    {
+      "questionId": "trigger_point",
+      "type": "text",
+      "text": {
+        "he": "מה היה הרגע שהדליק את השיחה?",
+        "en": "What was the moment that triggered the conflict?"
+      },
+      "helperText": {
+        "he": "תאר בקצרה את הרגע שהתחיל את ההסלמה",
+        "en": "Briefly describe the moment the escalation started"
+      },
+      "validation": { "required": true, "minLength": 3, "maxLength": 280 }
+    },
+    {
+      "questionId": "need_underneath",
+      "type": "text",
+      "text": {
+        "he": "איזה צורך שלך לא קיבל מענה?",
+        "en": "Which of your needs was not met?"
+      },
+      "helperText": {
+        "he": "לדוגמה: הערכה, זמן, ביטחון, הקשבה",
+        "en": "For example: appreciation, time, safety, being heard"
+      },
+      "validation": { "required": true, "maxLength": 200 }
+    },
+    {
+      "questionId": "heat_scale",
+      "type": "scale",
+      "text": {
+        "he": "כמה חם אתה מרגיש כרגע?",
+        "en": "How heated do you feel right now?"
+      },
+      "helperText": {
+        "he": "1 = רגוע, 5 = מוצף לגמרי",
+        "en": "1 = calm, 5 = overwhelmed"
+      },
+      "validation": {
+        "required": true,
+        "scale": { "min": 1, "max": 5, "step": 1 }
+      }
+    },
+    {
+      "questionId": "low_feeling_word",
+      "type": "single",
+      "text": {
+        "he": "בחר מילה אחת לרגש שלך עכשיו",
+        "en": "Pick one word for what you feel right now"
+      },
+      "helperText": {
+        "he": "הקשיבו לגוף ולנשימה",
+        "en": "Listen to your body and breath"
+      },
+      "choices": [
+        { "value": "angry", "label": { "he": "כועס/ת", "en": "Angry" } },
+        { "value": "hurt", "label": { "he": "פגוע/ה", "en": "Hurt" } },
+        { "value": "stressed", "label": { "he": "לחוץ/ה", "en": "Stressed" } },
+        { "value": "sad", "label": { "he": "עצוב/ה", "en": "Sad" } },
+        { "value": "calm", "label": { "he": "רגוע/ה", "en": "Calm" } }
+      ],
+      "validation": { "required": true }
+    },
+    {
+      "questionId": "low_intent",
+      "type": "single",
+      "text": {
+        "he": "מה הכוונה שלך בשיחה הזו?",
+        "en": "What is your intention in this conversation?"
+      },
+      "helperText": {
+        "he": "בחרו מה תרצו להשיג",
+        "en": "Choose what you want to achieve"
+      },
+      "choices": [
+        { "value": "understand", "label": { "he": "להבין", "en": "Understand" } },
+        { "value": "be_understood", "label": { "he": "להיות מובן/ת", "en": "Be understood" } },
+        { "value": "solve", "label": { "he": "לפתור", "en": "Solve" } },
+        { "value": "reconnect", "label": { "he": "להתחבר מחדש", "en": "Reconnect" } },
+        { "value": "pause", "label": { "he": "לעצור", "en": "Pause" } }
+      ],
+      "validation": { "required": true }
+    },
+    {
+      "questionId": "mid_need_now",
+      "type": "single",
+      "text": {
+        "he": "איזה צורך הכי חזק אצלך כרגע?",
+        "en": "Which need is strongest for you right now?"
+      },
+      "helperText": {
+        "he": "הכירו בצורך האמיתי שלכם",
+        "en": "Acknowledge your real need"
+      },
+      "choices": [
+        { "value": "appreciation", "label": { "he": "הערכה", "en": "Appreciation" } },
+        { "value": "respect", "label": { "he": "כבוד", "en": "Respect" } },
+        { "value": "being_heard", "label": { "he": "להיות נשמע/ת", "en": "Being heard" } },
+        { "value": "clarity", "label": { "he": "בהירות", "en": "Clarity" } },
+        { "value": "space", "label": { "he": "מרחב", "en": "Space" } },
+        { "value": "safety", "label": { "he": "ביטחון", "en": "Safety" } }
+      ],
+      "validation": { "required": true }
+    },
+    {
+      "questionId": "mid_rephrase",
+      "type": "text",
+      "text": {
+        "he": "כתוב משפט אחד מחדש בצורה רכה: 'אני מרגיש/ה ___ ואני צריך/ה ___'",
+        "en": "Rewrite one sentence softly: 'I feel ___ and I need ___'"
+      },
+      "helperText": {
+        "he": "נסו לבטא את עצמכם בלי האשמה",
+        "en": "Try to express yourself without blame"
+      },
+      "validation": { "required": true, "maxLength": 140 }
+    },
+    {
+      "questionId": "high_pause_ack",
+      "type": "single",
+      "text": {
+        "he": "עצירה של 60 שניות. מסכימים לעצור רגע לנשימה?",
+        "en": "60-second pause. Can you agree to pause and breathe?"
+      },
+      "helperText": {
+        "he": "הפסקה קצרה יכולה למנוע הסלמה",
+        "en": "A short break can prevent escalation"
+      },
+      "choices": [
+        { "value": "yes_pause", "label": { "he": "כן, בואו נעצור", "en": "Yes, let's pause" } },
+        { "value": "no_pause", "label": { "he": "לא עכשיו", "en": "Not now" } }
+      ],
+      "validation": { "required": true }
+    },
+    {
+      "questionId": "high_boundary_request",
+      "type": "single",
+      "text": {
+        "he": "מה הגבול הבריא עכשיו?",
+        "en": "What is the healthiest boundary right now?"
+      },
+      "helperText": {
+        "he": "בחרו גבול שיעזור לשניכם",
+        "en": "Choose a boundary that helps both of you"
+      },
+      "choices": [
+        { "value": "pause_5_min", "label": { "he": "הפסקה של 5 דקות", "en": "Pause for 5 minutes" } },
+        { "value": "speak_slower", "label": { "he": "לדבר לאט יותר", "en": "Speak slower" } },
+        { "value": "one_person_at_time", "label": { "he": "אחד מדבר בכל פעם", "en": "One person at a time" } },
+        { "value": "continue_later", "label": { "he": "נמשיך אח\"כ", "en": "Continue later" } },
+        { "value": "stop_now", "label": { "he": "עוצרים עכשיו", "en": "Stop now" } }
+      ],
+      "validation": { "required": true }
+    }
+  ]
+}

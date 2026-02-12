@@ -1,0 +1,206 @@
+PROMPT #6 — Seed Firestore Content (Full Hebrew + English Production Content)
+
+TASK:
+Create Firestore seed script and initial production-ready content for:
+
+contentConfigs/
+- question_bank
+- flows
+- scoring_rules
+- repair_tasks
+- ai_report_schema
+- app_config
+
+All content must be bilingual (he + en).
+
+This is real content based on relationship psychology principles and structured escalation flow.
+
+----------------------------------------------------
+1) question_bank.json
+----------------------------------------------------
+
+{
+  "version": 1,
+  "questions": [
+    {
+      "questionId": "emotion_now",
+      "type": "single",
+      "text": {
+        "he": "מה אתה מרגיש עכשיו?",
+        "en": "What are you feeling right now?"
+      },
+      "helperText": {
+        "he": "בחר את הרגש הדומיננטי ביותר כרגע",
+        "en": "Choose the most dominant feeling at this moment"
+      },
+      "choices": [
+        { "value": "angry", "label": { "he": "כועס", "en": "Angry" } },
+        { "value": "hurt", "label": { "he": "פגוע", "en": "Hurt" } },
+        { "value": "frustrated", "label": { "he": "מתוסכל", "en": "Frustrated" } },
+        { "value": "sad", "label": { "he": "עצוב", "en": "Sad" } },
+        { "value": "calm", "label": { "he": "רגוע", "en": "Calm" } }
+      ],
+      "validation": { "required": true }
+    },
+    {
+      "questionId": "trigger_point",
+      "type": "text",
+      "text": {
+        "he": "מה היה הרגע שהדליק את השיחה?",
+        "en": "What was the moment that triggered the conflict?"
+      },
+      "helperText": {
+        "he": "תאר בקצרה את הרגע שהתחיל את ההסלמה",
+        "en": "Briefly describe the moment the escalation started"
+      },
+      "validation": { "required": true, "minLength": 3, "maxLength": 280 }
+    },
+    {
+      "questionId": "need_underneath",
+      "type": "text",
+      "text": {
+        "he": "איזה צורך שלך לא קיבל מענה?",
+        "en": "Which of your needs was not met?"
+      },
+      "helperText": {
+        "he": "לדוגמה: הערכה, זמן, ביטחון, הקשבה",
+        "en": "For example: appreciation, time, safety, being heard"
+      },
+      "validation": { "required": true, "maxLength": 200 }
+    },
+    {
+      "questionId": "heat_scale",
+      "type": "scale",
+      "text": {
+        "he": "כמה חם אתה מרגיש כרגע?",
+        "en": "How heated do you feel right now?"
+      },
+      "helperText": {
+        "he": "1 = רגוע, 5 = מוצף לגמרי",
+        "en": "1 = calm, 5 = overwhelmed"
+      },
+      "validation": {
+        "required": true,
+        "scale": { "min": 1, "max": 5, "step": 1 }
+      }
+    }
+  ]
+}
+
+----------------------------------------------------
+2) flows.json
+----------------------------------------------------
+
+{
+  "version": 1,
+  "flows": [
+    {
+      "flowId": "live_conflict_v1",
+      "startStepId": "s1",
+      "steps": [
+        { "stepId": "s1", "questionId": "emotion_now", "next": [{ "when": { "any": true }, "goTo": "s2" }] },
+        { "stepId": "s2", "questionId": "heat_scale", "next": [
+          { "when": { "eq": 5 }, "goTo": "break_1" },
+          { "when": { "any": true }, "goTo": "s3" }
+        ]},
+        { "stepId": "s3", "questionId": "trigger_point", "next": [{ "when": { "any": true }, "goTo": "s4" }] },
+        { "stepId": "s4", "questionId": "need_underneath", "next": [{ "when": { "any": true }, "goTo": "end_step" }] }
+      ]
+    }
+  ]
+}
+
+----------------------------------------------------
+3) scoring_rules.json
+----------------------------------------------------
+
+{
+  "version": 1,
+  "rules": {
+    "autoBreak": {
+      "heatStateTriggers": [5],
+      "highSustainedSeconds": 8
+    }
+  }
+}
+
+----------------------------------------------------
+4) repair_tasks.json
+----------------------------------------------------
+
+{
+  "version": 1,
+  "tasks": [
+    {
+      "taskId": "pause_90",
+      "title": { "he": "הפסקת 90 שניות", "en": "90-Second Pause" },
+      "description": {
+        "he": "שבו בשקט, קחו נשימות עמוקות, ואל תנסו לפתור כלום. רק להרגיע את הגוף.",
+        "en": "Sit silently, take deep breaths, and do not try to solve anything. Just regulate your nervous system."
+      },
+      "durationMinutes": 2,
+      "tags": ["regulation"]
+    },
+    {
+      "taskId": "appreciation_reset",
+      "title": { "he": "משפט הערכה אחד", "en": "One Appreciation Reset" },
+      "description": {
+        "he": "כל אחד אומר דבר אחד שהוא מעריך בשני, גם אם כרגע קשה.",
+        "en": "Each partner says one thing they appreciate about the other, even if it feels difficult."
+      },
+      "durationMinutes": 3,
+      "tags": ["repair"]
+    }
+  ]
+}
+
+----------------------------------------------------
+5) ai_report_schema.json
+----------------------------------------------------
+
+{
+  "version": 1,
+  "requiredKeys": [
+    "title",
+    "situation_summary",
+    "what_to_do_now",
+    "questions_to_ask_next",
+    "micro_script",
+    "repair_suggestion",
+    "risk_flag",
+    "language"
+  ]
+}
+
+----------------------------------------------------
+6) app_config.json
+----------------------------------------------------
+
+{
+  "version": 1,
+  "defaults": {
+    "flowId": "live_conflict_v1"
+  },
+  "limits": {
+    "maxAnswerLength": 280
+  }
+}
+
+----------------------------------------------------
+SEED SCRIPT REQUIREMENTS
+----------------------------------------------------
+
+Create a Node seed script:
+
+- Connect to Firestore Admin
+- Write each config to:
+  contentConfigs/<docName>
+- Include version and updatedAt
+- Overwrite only if version differs
+
+Provide:
+- npm script: npm run seed:content
+- Setup instructions
+- Confirmation logs
+
+END.

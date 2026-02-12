@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "rules": {
+    "autoBreak": {
+      "heatStateTriggers": ["dangerous"],
+      "highSustainedSeconds": 8
+    }
+  }
+}

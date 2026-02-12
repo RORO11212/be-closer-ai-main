@@ -1,0 +1,82 @@
+Build a production-quality MVP mobile app: "Couple Conflict Coach" (one shared phone).
+
+GOAL
+A native mobile app (React Native + Expo) that helps couples during conflicts with a gentle guided flow, decibel-based escalation detection (NO audio storage), and an AI report after each session. Monetized with in-app subscriptions.
+
+STACK
+- React Native (Expo)
+- TypeScript
+- Firebase: Auth, Firestore, Cloud Functions
+- In-App Purchases: Apple + Google (entitlements stored/validated server-side)
+- Remote content configuration via JSON stored in Firestore
+
+CRITICAL: NOT a PWA, not a web app.
+
+FEATURES (MVP)
+1) Onboarding
+- Couple profile basic setup (names optional)
+- Language selection should default to device language automatically
+
+2) Live Conflict Mode
+- Real-time decibel meter (RMS/peak) and “heat level”
+- Guided break screen when heat high
+- Guided question flow (content-driven)
+- Save session metrics + answers to Firestore
+
+3) Content-driven flows
+- Load remote JSON templates for:
+  /content/question_bank.json
+  /content/flows.json
+  /content/scoring_rules.json
+  /content/repair_tasks.json
+  /content/ai_report_schema.json
+  /content/app_config.json
+- Implement a small “content engine” that renders questions based on transitions
+- Add JSON validation + graceful fallback if content invalid
+
+4) AI Report after session
+- Cloud Function endpoint:
+  - receives session summary JSON
+  - calls an LLM
+  - returns STRICT structured report JSON (must match ai_report_schema.json)
+- Display report screen + save report
+
+5) Reminders
+- Daily practice reminder via push notifications
+
+6) Subscription gating
+- Free tier: basic Live mode + minimal report
+- Premium: full AI report + history + advanced exercises
+- Implement entitlement checks and locked screens
+
+LOCALIZATION (VERY IMPORTANT)
+- Full i18n support: at minimum Hebrew (he) and English (en)
+- App UI language must automatically follow device language (with manual override)
+- All AI prompts and AI report outputs must be in the same language as the app UI
+- Implement a localization system using translation files:
+  /locales/en.json
+  /locales/he.json
+- All user-facing strings must come from i18n (no hardcoded text)
+
+DESIGN / UX (HIGH QUALITY)
+- Clean modern premium UI, minimal, calming
+- Consistent spacing, typography, and button styles
+- Components: primary/secondary buttons, cards, progress indicators, safe colors
+- Provide a design system file:
+  /src/theme (tokens for spacing, typography, radius)
+- Make it look like a real app, not a demo
+
+SAFETY / PRIVACY
+- Do NOT store raw audio or transcripts
+- Only store decibel metrics + user-entered short text
+- Add a settings toggle: “Delete all my data”
+- Add a privacy notes screen explaining: no audio storage
+
+PROJECT OUTPUT
+- A runnable Expo project with clear README instructions
+- Firebase setup steps + env vars
+- Minimal test coverage: JSON validation tests + one flow test
+- Provide sample content JSON (valid, mostly empty placeholders) so editing is easy later
+- Deploy instructions for Expo build and Firebase functions
+
+Deliver the whole project structure and code in this Replit workspace.

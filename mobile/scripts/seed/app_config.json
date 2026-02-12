@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "defaults": {
+    "flowId": "live_conflict_v1"
+  },
+  "limits": {
+    "maxAnswerLength": 280
+  }
+}

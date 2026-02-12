@@ -1,0 +1,66 @@
+AI GUIDANCE + END REPORT (STRICT JSON, server-side only)
+
+Build a secure Firebase Cloud Function that generates therapist-style guidance using OpenAI, using BOTH:
+	1.	the saved couple questionnaire data (Firestore) and
+	2.	the current conflict session context (Firestore),
+and returns STRICT JSON to the mobile app.
+
+A) Firestore data
+	•	users/{uid}: email, displayName(optional), language, onboardingCompleted, createdAt
+	•	couples/{uid}: partnerA{name,gender}, partnerB{name,gender}, relationshipDuration, communicationStyleTags[], conflictSensitivity, updatedAt
+	•	sessions/{sessionId}: uid, startedAt, endedAt, language, heatState, avgLevel, peakLevel, timeInHigh, timeInDangerous, breakCount, lastStepId, answers[] (each answer: {stepId, questionId, type, value, timestamp})
+
+B) Cloud Function
+Create HTTPS endpoint:
+POST /aiGuidance
+Auth required (verify Firebase ID token).
+Input body:
+{ sessionId: string, mode: “live_guidance” | “end_report”, language: “he” | “en” }
+
+Server steps:
+	1.	Verify user and session ownership (sessions/{sessionId}.uid == uid).
+	2.	Load users/{uid}, couples/{uid}, sessions/{sessionId}.
+	3.	Build ONE structured prompt object (JSON) called therapist_input that includes:
+	•	couple_profile
+	•	session_metrics
+	•	current_state (heatState, lastStepId, latest answers)
+	•	language
+	4.	Call OpenAI Chat Completions API using server env OPENAI_API_KEY only.
+	5.	Force output to STRICT JSON schema (validate before returning):
+
+{
+“title”: string,
+“situation_summary”: string,
+“what_to_do_now”: [
+{ “step”: string, “reason”: string }
+],
+“questions_to_ask_next”: [ string, string ],
+“micro_script”: string,
+“repair_suggestion”: string,
+“risk_flag”: “none” | “high”,
+“language”: “he” | “en”
+}
+
+Rules:
+	•	Output MUST be valid JSON only (no markdown).
+	•	Output language MUST match request language.
+	•	Tone: calm, non-judgmental, practical, short sentences.
+	•	No explicit/graphic content.
+	•	If risk_flag=“high”: provide de-escalation + advise seeking professional help (no emergency numbers needed).
+
+Reliability:
+	•	Add JSON parse + schema validation
+	•	If invalid: return safe fallback JSON in correct language
+
+C) Mobile app integration (Expo)
+	1.	Add a button in Live Session: “Get Guidance”
+	2.	It calls /aiGuidance with sessionId + mode=“live_guidance” + language
+	3.	Render the returned JSON in a clean UI (cards + bullet steps)
+	4.	Save the returned guidance to sessions/{sessionId}/guidance (or reports collection) with timestamp
+	5.	At session end, call /aiGuidance mode=“end_report” and save result to reports/{reportId}
+
+D) Setup
+	•	Add OPENAI_API_KEY to server secrets/env
+	•	Provide README steps to deploy functions and test
+
+Do this end-to-end and provide a test checklist.

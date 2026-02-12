@@ -1,0 +1,373 @@
+MASTER IMPLEMENTATION PROMPT — BE CLOSER AI COMPLETE PRODUCTION BUILD
+
+SYSTEM ROLE
+You are a senior mobile product architect, conversion UX designer, backend engineer, AI integration expert, and app store compliance specialist. Your task is to fully implement monetization, AI therapy guidance, therapist collaboration, subscription conversion optimization, and store-ready infrastructure for the mobile app called Be Closer AI.
+
+The system must be fully scalable, legally safe, highly conversion optimized, and production ready.
+
+⸻
+
+APP CORE PURPOSE
+
+Be Closer AI is an emotional communication support app that helps couples de-escalate conflicts using real time voice heat monitoring, structured reflection questions, guided AI therapist suggestions, and post-session analysis.
+
+The app is NOT therapy and must clearly communicate that it provides guidance only.
+
+⸻
+
+PART 1 — SUBSCRIPTION MODEL
+
+Implement a premium subscription system including:
+
+• 3 day free trial
+• Automatic conversion to paid subscription
+• Monthly price: 19.90 ILS
+• Auto renewal enabled
+• Ability to cancel anytime
+
+Use RevenueCat OR Expo native In-App Purchases only.
+
+Stripe must NOT be used for mobile subscriptions.
+
+⸻
+
+SUBSCRIPTION FEATURES REQUIRED
+
+Implement:
+
+Trial eligibility detection
+Subscription expiration handling
+Restore purchases
+Grace period handling
+Offline subscription cache
+Premium feature gating
+Paywall screen
+Subscription analytics tracking
+
+Firestore user subscription schema must include:
+
+users/{uid}
+
+subscriptionStatus containing:
+
+isPremium
+trialUsed
+planType
+expiresAt
+platform
+
+⸻
+
+PART 2 — HIGH CONVERSION PAYWALL EXPERIENCE
+
+Create a premium paywall screen designed to maximize conversion and trust.
+
+The paywall must include:
+
+Headline:
+“Communicate Better. Fight Less. Feel Closer.”
+
+Subheadline:
+“AI-guided conflict resolution built for real couples.”
+
+Feature Benefits Section:
+
+• Real time conflict calming guidance
+• Voice heat detection and escalation prevention
+• Personalized relationship insights
+• Therapist collaboration tools
+• Session history and pattern analysis
+• Emotional repair suggestions
+
+Trial Emphasis Section:
+
+“Start Your 3-Day Free Trial”
+
+Pricing Disclosure:
+
+“Only 19.90 ILS per month after trial. Cancel anytime.”
+
+Trust Reinforcement:
+
+• No commitment
+• Private and secure
+• Designed with relationship experts
+• Cancel anytime from device settings
+
+Conversion UI Elements:
+
+Primary Button:
+Start Free Trial
+
+Secondary Button:
+Maybe Later
+
+Restore Purchases Button (required for Apple)
+
+Legal Text:
+
+“Subscription renews automatically unless cancelled at least 24 hours before trial ends.”
+
+⸻
+
+PART 3 — APP STORE AND GOOGLE PLAY COMPLIANCE
+
+Implement full compliance:
+
+Apple must include:
+
+Restore purchase button
+Terms of service link
+Privacy policy link
+Auto renewal disclosure
+Trial disclosure
+Cancellation instructions
+
+Google Play must include:
+
+Clear pricing disclosure
+Trial explanation
+Subscription management instructions
+
+⸻
+
+MANDATORY LEGAL DISCLAIMER
+
+Require onboarding acceptance screen stating:
+
+“This app provides AI-based communication support only. It is not therapy, crisis intervention, or mental health treatment.”
+
+⸻
+
+PART 4 — SERVER ARCHITECTURE AND SECURITY
+
+All AI calls must run through backend server only.
+
+OpenAI API key must NEVER exist in mobile client code.
+
+Create Firebase Cloud Function endpoint named:
+
+aiGuidance
+
+The function must:
+
+Verify Firebase authentication token
+Verify active premium subscription
+Verify session ownership
+Build AI prompt context
+Send request to OpenAI
+Validate AI JSON response
+Return safe response to mobile app
+
+Store API keys inside Firebase environment secrets.
+
+⸻
+
+PART 5 — SESSION FIRESTORE MODEL
+
+Each session must store:
+
+uid
+startedAt
+endedAt
+avgDecibel
+peakDecibel
+timeInHigh
+timeInDanger
+answers array
+heatTimeline array
+currentStepId
+language
+
+⸻
+
+PART 6 — AI CONTEXT ENGINE
+
+The backend must dynamically construct session context including:
+
+COUPLE PROFILE
+Partner names
+Gender
+Conflict sensitivity
+Communication style
+Relationship duration
+
+SESSION METRICS
+Average heat level
+Peak heat level
+Danger escalation duration
+Break count
+
+LIVE CONFLICT CONTEXT
+Latest answers
+Current step
+Current decibel level
+
+⸻
+
+HEAT LEVEL CLASSIFICATION
+
+0 – 20 Calm
+20 – 50 Tension
+50 – 80 High Conflict
+80 – 100 Dangerous Escalation
+
+⸻
+
+PART 7 — AI THERAPIST PROMPT ENGINE
+
+System instruction must define AI as:
+
+Professional couples therapist specialized in:
+
+Conflict de-escalation
+Emotional regulation
+Nonviolent communication
+Relationship repair
+
+AI must:
+
+Provide guidance only
+Avoid diagnosis
+Avoid therapy replacement
+Use calm and validating language
+
+⸻
+
+USER PROMPT STRUCTURE
+
+Include:
+
+Couple profile JSON
+Session metrics JSON
+Live conflict JSON
+Heat level
+Requested language
+
+⸻
+
+AI MUST RETURN STRUCTURED JSON INCLUDING:
+
+Title
+Situation summary
+Step-by-step guidance
+Reflection questions
+Micro script partners can say
+Repair suggestions after conflict
+Risk escalation flag (none or high)
+Language identifier
+
+Backend must validate JSON and return fallback response if invalid.
+
+⸻
+
+PART 8 — APPLICATION FLOW
+
+Live session must include:
+
+“Get AI Guidance” button calling aiGuidance cloud function.
+
+Session end must auto generate guidance report stored in guidanceReports collection.
+
+⸻
+
+PART 9 — THERAPIST COLLABORATION SYSTEM
+
+Implement three sharing levels:
+
+LEVEL 1 — Summary Sharing
+User shares clean summary only including topic, average heat, emotional needs, closure status.
+No raw conversation content.
+
+LEVEL 2 — Pattern Sharing
+Shows repeated topics, emotional triggers, communication failures, recurring needs.
+
+LEVEL 3 — Therapist Feedback
+Therapist can asynchronously provide exercises, insights, or preparation for next session.
+
+Real time therapist messaging is forbidden.
+
+⸻
+
+THERAPIST CONNECTION FLOW
+
+User can:
+
+Select therapist from in-app directory
+Or invite external therapist via email
+
+Therapist must only receive permission-based insight access.
+
+⸻
+
+PART 10 — PREMIUM USER EXPERIENCE ELEMENTS
+
+Include:
+
+Trial countdown indicator
+Premium badge indicators
+Locked feature overlays
+Upgrade call-to-action triggers
+Subscription management screen
+
+⸻
+
+PART 11 — SAFETY ESCALATION LOGIC
+
+When dangerous heat detected:
+
+AI must slow conversation
+Encourage emotional pauses
+Promote calming exercises
+Avoid direct confrontation suggestions
+
+⸻
+
+PART 12 — TESTING REQUIREMENTS
+
+System must test:
+
+Trial activation
+Subscription renewal
+Restore purchase flow
+Offline subscription cache
+AI authorization validation
+Session ownership verification
+AI JSON validation
+Paywall conversion tracking
+
+⸻
+
+PART 13 — DOCUMENTATION DELIVERY
+
+Provide documentation for:
+
+RevenueCat setup
+Firebase setup
+Store submission checklist
+OpenAI secret configuration
+Testing instructions
+
+⸻
+
+PART 14 — LEGAL SAFETY GUARDRAILS
+
+AI must never provide:
+
+Psychological diagnosis
+Crisis instructions
+Medical advice
+Therapy replacement
+
+⸻
+
+FINAL DELIVERY GOAL
+
+Produce a fully production ready mobile system including:
+
+Subscription monetization
+AI conflict guidance
+Therapist collaboration
+App Store compliance
+Safety escalation protection
+High conversion UX

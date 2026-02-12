@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "daily": [
+    { "id": "d1", "title_key": "training.daily_1_title", "desc_key": "training.daily_1_desc", "duration_minutes": 5, "premium": false },
+    { "id": "d2", "title_key": "training.daily_2_title", "desc_key": "training.daily_2_desc", "duration_minutes": 10, "premium": false },
+    { "id": "d3", "title_key": "training.daily_3_title", "desc_key": "training.daily_3_desc", "duration_minutes": 15, "premium": true }
+  ],
+  "weekly": [
+    { "id": "w1", "title_key": "training.weekly_1_title", "desc_key": "training.weekly_1_desc", "duration_minutes": 20, "premium": false },
+    { "id": "w2", "title_key": "training.weekly_2_title", "desc_key": "training.weekly_2_desc", "duration_minutes": 30, "premium": true }
+  ],
+  "monthly": [
+    { "id": "m1", "title_key": "training.monthly_1_title", "desc_key": "training.monthly_1_desc", "duration_minutes": 30, "premium": true }
+  ]
+}

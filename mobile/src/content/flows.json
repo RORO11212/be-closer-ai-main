@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "flows": {
+    "standard_conflict": {
+      "id": "standard_conflict",
+      "name_key": "flow.standard_name",
+      "steps": ["q_topic", "q_emotion", "q_intensity", "q_heard", "q_partner_feeling", "q_need", "q_deescalate", "q_commitment"],
+      "branching": {
+        "q_intensity": {
+          "condition": "value >= 8",
+          "action": "suggest_break"
+        }
+      }
+    },
+    "quick_checkin": {
+      "id": "quick_checkin",
+      "name_key": "flow.quick_name",
+      "steps": ["q_topic", "q_intensity", "q_heard", "q_deescalate"]
+    }
+  }
+}

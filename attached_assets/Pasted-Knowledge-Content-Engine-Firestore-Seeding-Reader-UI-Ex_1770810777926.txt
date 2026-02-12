@@ -1,0 +1,144 @@
+Knowledge Content Engine + Firestore Seeding + Reader UI (Expo + TypeScript + Firestore)
+
+Build a production-quality Knowledge Content Engine that stores expert relationship Q&A content in Firestore and renders it in the mobile Expo app with search, filters, and i18n (he/en).
+
+SCOPE
+	•	Expo React Native (TypeScript) mobile app only.
+	•	Firestore as source of truth (no local JSON as runtime source; local JSON allowed ONLY for seeding script).
+	•	Full i18n (he/en) + RTL support for Hebrew.
+	•	Read-only for regular users. Write allowed only via admin/seed script.
+	•	Do NOT implement therapist sharing or AI integration in this task.
+
+⸻
+
+A) FIRESTORE COLLECTION & SCHEMA
+
+Create/Use collection: knowledgeQuestions/{questionId}
+
+Fields:
+	•	category: string
+Allowed values:
+	•	real_time_conflict_awareness
+	•	non_violent_communication
+	•	emotional_regulation
+	•	relationship_dynamics
+	•	truth_and_emotional_safety
+	•	professional_risk_boundaries
+	•	question: { he: string, en: string }
+	•	expertAnswer: { he: string, en: string }
+	•	tags?: string[] (e.g., [“boundaries”,“escalation”,“validation”])
+	•	riskLevel?: “low” | “medium” | “high”
+	•	order: number (for stable ordering within category)
+	•	createdAt: Timestamp
+	•	updatedAt: Timestamp
+
+⸻
+
+B) SEEDING (ADMIN/DEV ONLY)
+
+Implement a one-time seed script that loads the provided 31 questions + expert answers into Firestore.
+
+Requirements:
+	•	Source file: seed/knowledgeQuestions.seed.json (he/en populated).
+	•	Script: scripts/seedKnowledgeQuestions.ts (Node + Firebase Admin SDK).
+	•	Idempotent: upsert by questionId (do not duplicate).
+	•	Log summary: created/updated counts.
+
+Provide instructions in README:
+	•	How to run the seed script
+	•	How to mark a user as admin (custom claim) for content write (future use)
+
+⸻
+
+C) SECURITY RULES
+
+Update Firestore rules:
+	•	knowledgeQuestions:
+	•	read: allow if request.auth != null
+	•	write: allow only if request.auth.token.admin == true
+
+Do NOT allow public/unauthenticated reads.
+
+⸻
+
+D) TYPESCRIPT TYPES + HELPERS
+
+Add:
+	•	KnowledgeQuestionDoc interface
+	•	Firestore helpers:
+	•	listKnowledgeQuestions(params?: { category?: string; tag?: string; search?: string })
+	•	getKnowledgeQuestionById(questionId)
+
+Implementation notes:
+	•	Prefer server-side Firestore queries by category and order
+	•	For search, implement client-side filtering on loaded category list (MVP)
+
+⸻
+
+E) MOBILE UI — KNOWLEDGE / INSIGHTS SCREEN
+
+Create a new tab or screen: KnowledgeScreen (a.k.a. “Insights” / “Learning”)
+
+Features:
+	1.	Category Tabs / Segmented Control (6 categories)
+	2.	List of questions in selected category:
+	•	Card UI with:
+	•	Question (title)
+	•	Expand/Collapse to show expertAnswer
+	•	Tag chips
+	•	Risk badge (if exists)
+	3.	Search bar:
+	•	Filters within current category (MVP)
+	•	Case-insensitive, both he/en fields
+	4.	Pull-to-refresh to reload from Firestore
+	5.	Empty/Error states with friendly messages (i18n)
+
+UX:
+	•	Calm, premium, readable typography
+	•	Large tap targets
+	•	Smooth expand/collapse animation
+	•	Respect RTL when language=he
+
+⸻
+
+F) LOCALIZATION (i18n)
+	•	All static UI strings must be in /locales/en.json and /locales/he.json
+	•	Dynamically select question and expertAnswer by app language
+	•	Ensure RTL layout and text alignment when Hebrew is active
+
+⸻
+
+G) PERFORMANCE & CACHING (MVP-SAFE)
+	•	Cache the last fetched category in memory state
+	•	Avoid refetching on every expand/collapse
+	•	Allow manual refresh only (pull-to-refresh)
+
+⸻
+
+H) TESTS (MINIMAL BUT REAL)
+
+Add:
+	1.	Unit test: listKnowledgeQuestions returns filtered results by category/tag
+	2.	Unit test: language selector returns correct he/en fields
+
+⸻
+
+I) ACCEPTANCE CHECKLIST (MUST PASS)
+	1.	Authenticated user can open KnowledgeScreen and see categories
+	2.	Category list loads from Firestore (not local JSON)
+	3.	Expand a question → shows correct expertAnswer in current language
+	4.	Switch app language he/en → content switches + RTL correct
+	5.	Search filters results inside selected category
+	6.	Unauthorized user cannot read knowledgeQuestions
+	7.	Seed script can be run twice without duplicating data
+
+⸻
+
+J) DELIVERABLES
+	•	Firestore rules update
+	•	Seed script + seed JSON
+	•	TS types + Firestore helpers
+	•	KnowledgeScreen UI + i18n entries
+	•	Tests + README “Seeding & Verification” steps
+
+DO NOT implement therapist dashboards, pattern analytics, or AI prompt usage in this task.

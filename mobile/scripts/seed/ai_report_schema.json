@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requiredKeys": [
+    "title",
+    "situation_summary",
+    "what_to_do_now",
+    "questions_to_ask_next",
+    "micro_script",
+    "repair_suggestion",
+    "risk_flag",
+    "language"
+  ]
+}

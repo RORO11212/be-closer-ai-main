@@ -1,0 +1,143 @@
+Post-SignUp Questionnaire + Edit From Profile (Native Expo + Firestore)
+
+Implement a production-quality “Relationship Questionnaire” flow that runs ONLY after successful SIGN UP, and can be edited later from the Profile screen.
+
+SCOPE
+	•	Expo React Native (TypeScript) only (native app).
+	•	Firebase Auth + Firestore (no localStorage as source of truth).
+	•	Full i18n (he/en) + RTL for Hebrew.
+	•	Do NOT implement therapist features yet. Do NOT implement content engine yet.
+
+A) CORE BEHAVIOR (NON-NEGOTIABLE)
+	1.	Questionnaire appears ONLY after SIGN UP
+
+	•	If user created a new account (sign-up success), route to Questionnaire immediately.
+	•	If user logs in later (existing account), do NOT show questionnaire automatically.
+
+	2.	Profile → “Edit Questionnaire”
+
+	•	Add a button in Profile: “Edit Relationship Questionnaire”
+	•	Tapping it opens the same Questionnaire flow in EDIT mode.
+	•	Prefill all existing values from Firestore.
+	•	Save updates back to Firestore.
+
+	3.	Completion flag
+
+	•	When questionnaire is completed the first time:
+	•	set users/{uid}.onboardingCompleted = true
+	•	save couples/{uid} with collected fields
+	•	On edit:
+	•	update couples/{uid}.updatedAt
+	•	do NOT flip onboarding flags back and forth
+
+B) DATA STORAGE (Firestore)
+
+Use these docs:
+	1.	users/{uid}
+
+	•	onboardingCompleted: boolean
+	•	language: “he” | “en”
+	•	updatedAt: Timestamp
+
+	2.	couples/{uid}
+
+	•	partnerA: { name, gender, customGenderText? }
+	•	partnerB: { name, gender, customGenderText? }
+	•	relationshipDuration?: “lt_1” | “1_3” | “3_7” | “7_plus”
+	•	communicationStyleTags?: string[]
+	•	conflictSensitivity?: “low” | “medium” | “high”
+	•	createdAt, updatedAt
+
+IMPORTANT
+	•	This is a shared-phone app: couple doc key can be uid for MVP.
+
+C) NAVIGATION RULES
+
+Implement clean navigation gating:
+	•	Loading (auth + userDoc fetch)
+	•	AuthStack (Login/SignUp/Forgot)
+	•	After SignUp success: go → Questionnaire (create mode)
+	•	After Login success:
+	•	go → MainTabs
+	•	do NOT auto-open Questionnaire
+	•	From Profile screen: open Questionnaire (edit mode)
+
+To implement “only after signup” reliably:
+	•	In the SignUp handler, set a transient flag in app state (e.g., justSignedUp = true) and navigate directly to Questionnaire.
+	•	Do NOT rely only on onboardingCompleted for this trigger.
+
+D) QUESTIONNAIRE UX (Calm, Premium)
+
+Build a multi-step flow (recommended 5 steps) with:
+	•	Progress bar / step indicator
+	•	Back button (except first step)
+	•	Smooth transitions
+	•	Primary/secondary button components from theme
+	•	Keyboard-safe inputs
+
+Steps (Minimum Required):
+
+Step 1: Welcome
+	•	Soft intro text: “This helps personalize guidance…”
+
+Step 2: Names (REQUIRED)
+	•	Partner A Name (required, min 2 chars)
+	•	Partner B Name (required, min 2 chars)
+
+Step 3: Gender (REQUIRED)
+For each partner:
+	•	male / female / other / prefer not to say / custom
+If custom selected → require custom text input.
+
+Step 4: Relationship Duration (OPTIONAL)
+Options: lt_1, 1_3, 3_7, 7_plus
+Can skip.
+
+Step 5: Conflict Style + Sensitivity (Recommended)
+A) Communication Style Tags (optional multi-select):
+	•	shut_down
+	•	talk_loud
+	•	need_space
+	•	want_fast_resolution
+	•	avoid_conflict
+	•	need_validation
+B) Conflict Sensitivity (required):
+	•	low / medium / high
+
+Final Step: Completion
+	•	Save to Firestore
+	•	Set onboardingCompleted=true (first time only)
+	•	Navigate to Home Dashboard
+
+E) VALIDATION & ERROR HANDLING
+	•	Block “Next” until required fields are valid.
+	•	Display inline errors using i18n strings.
+	•	Handle Firestore errors gracefully (toast / inline message).
+	•	Add loading state to Save button.
+
+F) LOCALIZATION
+	•	All user-facing strings must come from /locales/en.json and /locales/he.json
+	•	Hebrew must be RTL (layout direction + text align)
+	•	Ensure gender options and validation messages are translated.
+
+G) TESTS (Minimal but real)
+
+Add at least:
+	1.	Unit test for validation (names required, custom gender requires text)
+	2.	Unit test for Firestore save function (mock)
+
+H) ACCEPTANCE CHECKLIST (MUST PASS)
+	1.	Create new account → Questionnaire opens immediately
+	2.	Complete questionnaire → couples/{uid} saved + users/{uid}.onboardingCompleted=true
+	3.	Logout → Login with existing account → goes to Home, NO questionnaire pop-up
+	4.	Profile → “Edit Questionnaire” opens prefilled data
+	5.	Edit data → save → couples/{uid}.updatedAt changes and data persists after app restart
+
+DELIVERABLES
+	•	Questionnaire screen/component(s)
+	•	Navigation updates
+	•	i18n additions (he/en)
+	•	Firestore read/write integration
+	•	Tests + verification steps
+
+DO NOT implement therapist sharing or pattern analytics in this task.

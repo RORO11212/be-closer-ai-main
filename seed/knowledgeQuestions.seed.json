@@ -1,0 +1,467 @@
+[
+  {
+    "id": "rtca_01",
+    "category": "real_time_conflict_awareness",
+    "question": {
+      "en": "How can I tell when a conversation is turning into a conflict?",
+      "he": "איך אני יכול/ה לדעת מתי שיחה הופכת לקונפליקט?"
+    },
+    "expertAnswer": {
+      "en": "Watch for signs like raised voices, defensive body language (crossed arms, turning away), increased heart rate, and a shift from discussing the topic to attacking each other's character. When you notice these signs, pause and name what's happening: 'I think we're moving from talking about this issue to arguing. Can we slow down?'",
+      "he": "שימו לב לסימנים כמו הרמת קול, שפת גוף מגוננת (ידיים שלובות, פנייה לצד), דופק מואץ, ומעבר מדיון בנושא להתקפות אישיות. כשאתם מזהים את הסימנים האלה, עצרו ותנו שם למה שקורה: 'אני חושב/ת שאנחנו עוברים מדיון לריב. אפשר להאט?'"
+    },
+    "tags": ["awareness", "escalation", "body-language"],
+    "riskLevel": "low",
+    "order": 1
+  },
+  {
+    "id": "rtca_02",
+    "category": "real_time_conflict_awareness",
+    "question": {
+      "en": "What are the physical signs of emotional flooding during an argument?",
+      "he": "מהם הסימנים הפיזיים של הצפה רגשית במהלך ויכוח?"
+    },
+    "expertAnswer": {
+      "en": "Emotional flooding shows up as rapid heartbeat (above 100 BPM), shallow breathing, sweating, muscle tension, feeling hot, and a sensation of being overwhelmed. When flooded, your brain's fight-or-flight response takes over, making rational conversation nearly impossible. Research by John Gottman shows that once flooded, you need at least 20 minutes to calm down before productive dialogue can resume.",
+      "he": "הצפה רגשית מתבטאת בדופק מהיר (מעל 100 פעימות לדקה), נשימה רדודה, הזעה, מתח בשרירים, תחושת חום, ותחושת הצפה. כשאתם מוצפים, תגובת הלחימה או הבריחה של המוח שלכם משתלטת, ושיחה רציונלית כמעט בלתי אפשרית. מחקרים של ג'ון גוטמן מראים שלאחר הצפה, צריך לפחות 20 דקות להירגע לפני שניתן לחדש דיאלוג פרודוקטיבי."
+    },
+    "tags": ["flooding", "physiology", "escalation"],
+    "riskLevel": "medium",
+    "order": 2
+  },
+  {
+    "id": "rtca_03",
+    "category": "real_time_conflict_awareness",
+    "question": {
+      "en": "When should we take a break during a conflict?",
+      "he": "מתי כדאי לקחת הפסקה במהלך קונפליקט?"
+    },
+    "expertAnswer": {
+      "en": "Take a break when: (1) either partner feels emotionally flooded, (2) voices are consistently raised, (3) you're repeating the same points without progress, (4) personal attacks replace topic discussion, or (5) one partner shuts down completely. Agree on a specific time to return (e.g., 30 minutes). Use the break to self-soothe, not to rehearse arguments.",
+      "he": "קחו הפסקה כאשר: (1) אחד מבני הזוג מרגיש מוצף רגשית, (2) הקולות מורמים בעקביות, (3) אתם חוזרים על אותן נקודות בלי התקדמות, (4) התקפות אישיות מחליפות דיון בנושא, או (5) אחד מבני הזוג נסגר לחלוטין. הסכימו על זמן ספציפי לחזור (למשל, 30 דקות). השתמשו בהפסקה להרגעה עצמית, לא לתרגול טיעונים."
+    },
+    "tags": ["breaks", "de-escalation", "self-regulation"],
+    "riskLevel": "low",
+    "order": 3
+  },
+  {
+    "id": "rtca_04",
+    "category": "real_time_conflict_awareness",
+    "question": {
+      "en": "How do I recognize my own triggers during an argument?",
+      "he": "איך אני מזהה את הטריגרים שלי במהלך ויכוח?"
+    },
+    "expertAnswer": {
+      "en": "Triggers are often rooted in past experiences. Notice when your reaction seems disproportionate to the situation. Common triggers include feeling dismissed, controlled, abandoned, or criticized. Keep a journal to track patterns: what was said, what you felt, and what memory or fear it connected to. Understanding your triggers helps you respond rather than react.",
+      "he": "טריגרים מושרשים לרוב בחוויות עבר. שימו לב כשהתגובה שלכם נראית לא פרופורציונלית למצב. טריגרים נפוצים כוללים תחושת דחייה, שליטה, נטישה, או ביקורת. נהלו יומן לעקוב אחרי דפוסים: מה נאמר, מה הרגשתם, ולאיזה זיכרון או פחד זה התחבר. הבנת הטריגרים שלכם עוזרת להגיב במקום להתגבר."
+    },
+    "tags": ["triggers", "self-awareness", "patterns"],
+    "riskLevel": "low",
+    "order": 4
+  },
+  {
+    "id": "rtca_05",
+    "category": "real_time_conflict_awareness",
+    "question": {
+      "en": "What is the difference between healthy disagreement and destructive conflict?",
+      "he": "מה ההבדל בין אי-הסכמה בריאה לקונפליקט הרסני?"
+    },
+    "expertAnswer": {
+      "en": "Healthy disagreement focuses on the issue, maintains respect, and seeks understanding. Both partners feel safe expressing their views. Destructive conflict involves contempt, stonewalling, criticism of character, and defensiveness — Gottman's 'Four Horsemen.' If you find yourselves attacking each other rather than the problem, you've crossed into destructive territory.",
+      "he": "אי-הסכמה בריאה מתמקדת בנושא, שומרת על כבוד, ומחפשת הבנה. שני בני הזוג מרגישים בטוחים להביע את דעתם. קונפליקט הרסני כולל בוז, התגוננות, ביקורת על אופי, והתעלמות — 'ארבעת הפרשים' של גוטמן. אם אתם מוצאים את עצמכם תוקפים אחד את השני במקום את הבעיה, עברתם לטריטוריה הרסנית."
+    },
+    "tags": ["healthy-conflict", "four-horsemen", "boundaries"],
+    "riskLevel": "low",
+    "order": 5
+  },
+  {
+    "id": "nvc_01",
+    "category": "non_violent_communication",
+    "question": {
+      "en": "How do I express my needs without blaming my partner?",
+      "he": "איך אני מביע/ה את הצרכים שלי בלי להאשים את בן/בת הזוג?"
+    },
+    "expertAnswer": {
+      "en": "Use the NVC formula: 'When [observation], I feel [feeling], because I need [need]. Would you be willing to [request]?' For example: 'When the dishes are left in the sink overnight, I feel frustrated because I need a clean space to feel relaxed. Would you be willing to wash them before bed?' This focuses on your experience rather than your partner's faults.",
+      "he": "השתמשו בנוסחת התקשורת הלא-אלימה: 'כאשר [תצפית], אני מרגיש/ה [רגש], כי אני צריך/ה [צורך]. האם תהיה/י מוכן/ה ל[בקשה]?' לדוגמה: 'כשהכלים נשארים בכיור בלילה, אני מרגיש/ה מתוסכל/ת כי אני צריך/ה מרחב נקי כדי להירגע. האם תהיה/י מוכן/ה לשטוף אותם לפני השינה?' זה מתמקד בחוויה שלכם ולא בפגמים של בן/בת הזוג."
+    },
+    "tags": ["NVC", "needs", "communication"],
+    "riskLevel": "low",
+    "order": 1
+  },
+  {
+    "id": "nvc_02",
+    "category": "non_violent_communication",
+    "question": {
+      "en": "What are 'I statements' and how do I use them effectively?",
+      "he": "מהם 'משפטי אני' ואיך משתמשים בהם באופן יעיל?"
+    },
+    "expertAnswer": {
+      "en": "'I statements' shift the focus from blame to personal experience. Instead of 'You never listen to me,' try 'I feel unheard when I'm speaking and you're looking at your phone.' The key elements are: (1) I feel [emotion], (2) when [specific behavior], (3) because [underlying need]. Avoid disguised 'you statements' like 'I feel that you are wrong.'",
+      "he": "'משפטי אני' מעבירים את המיקוד מהאשמה לחוויה אישית. במקום 'אתה אף פעם לא מקשיב לי', נסו 'אני מרגיש/ה שלא שומעים אותי כשאני מדבר/ת ואתה/את מסתכל/ת בטלפון.' המרכיבים המרכזיים הם: (1) אני מרגיש/ה [רגש], (2) כאשר [התנהגות ספציפית], (3) כי [צורך בסיסי]. הימנעו ממשפטי 'אתה' מוסווים כמו 'אני מרגיש שאתה טועה.'"
+    },
+    "tags": ["I-statements", "communication", "blame"],
+    "riskLevel": "low",
+    "order": 2
+  },
+  {
+    "id": "nvc_03",
+    "category": "non_violent_communication",
+    "question": {
+      "en": "How can I listen actively during a heated discussion?",
+      "he": "איך אני יכול/ה להקשיב באופן פעיל במהלך דיון סוער?"
+    },
+    "expertAnswer": {
+      "en": "Active listening during conflict means: (1) Make eye contact and put away distractions, (2) Reflect back what you heard: 'It sounds like you're saying...', (3) Validate their emotions even if you disagree: 'I can understand why that would upset you,' (4) Ask clarifying questions: 'Can you help me understand what you mean by...?', (5) Wait until they finish before formulating your response.",
+      "he": "הקשבה פעילה במהלך קונפליקט משמעה: (1) צרו קשר עין והניחו הסחות דעת, (2) שקפו בחזרה מה ששמעתם: 'נשמע שאתה/את אומר/ת...', (3) אמתו את הרגשות שלהם גם אם אתם לא מסכימים: 'אני יכול/ה להבין למה זה יכול להרגיז אותך', (4) שאלו שאלות הבהרה: 'אתה/את יכול/ה לעזור לי להבין מה את/ה מתכוון/ת ב...?', (5) חכו עד שיסיימו לפני שאתם מנסחים תגובה."
+    },
+    "tags": ["active-listening", "validation", "empathy"],
+    "riskLevel": "low",
+    "order": 3
+  },
+  {
+    "id": "nvc_04",
+    "category": "non_violent_communication",
+    "question": {
+      "en": "How do I avoid using absolutes like 'always' and 'never' in arguments?",
+      "he": "איך נמנעים משימוש במילות קיצון כמו 'תמיד' ו'אף פעם' בוויכוחים?"
+    },
+    "expertAnswer": {
+      "en": "Replace absolutes with specific examples. Instead of 'You always forget our plans,' say 'Last Tuesday and this Saturday, our dinner plans changed at the last minute, and that was hard for me.' Being specific makes your partner less defensive because they can't argue against a factual observation. It also keeps the conversation focused on solvable incidents rather than character flaws.",
+      "he": "החליפו מילות קיצון בדוגמאות ספציפיות. במקום 'אתה תמיד שוכח את התוכניות שלנו', אמרו 'ביום שלישי שעבר ובשבת הזו, תוכניות הארוחה שלנו השתנו ברגע האחרון, וזה היה קשה בשבילי.' להיות ספציפיים הופך את בן/בת הזוג לפחות מגוננ/ת כי אי אפשר להתווכח עם תצפית עובדתית. זה גם שומר את השיחה ממוקדת באירועים שניתן לפתור במקום בפגמים באופי."
+    },
+    "tags": ["absolutes", "specific-examples", "de-escalation"],
+    "riskLevel": "low",
+    "order": 4
+  },
+  {
+    "id": "nvc_05",
+    "category": "non_violent_communication",
+    "question": {
+      "en": "What is the role of apology in conflict resolution?",
+      "he": "מהו תפקיד ההתנצלות בפתרון קונפליקטים?"
+    },
+    "expertAnswer": {
+      "en": "An effective apology has five components: (1) Express regret: 'I'm sorry,' (2) Accept responsibility: 'I was wrong to...,' (3) Make restitution: 'How can I make this right?' (4) Genuinely repent: 'I will work on...,' (5) Request forgiveness: 'Can you forgive me?' Avoid non-apologies like 'I'm sorry you feel that way,' which shifts blame to the other person's reaction rather than acknowledging your behavior.",
+      "he": "להתנצלות אפקטיבית יש חמישה מרכיבים: (1) הבעת צער: 'אני מצטער/ת', (2) קבלת אחריות: 'טעיתי כש...', (3) תיקון: 'איך אני יכול/ה לתקן את זה?', (4) חרטה אמיתית: 'אני אעבוד על...', (5) בקשת סליחה: 'את/ה יכול/ה לסלוח לי?' הימנעו מהתנצלויות מדומות כמו 'מצטער/ת שאתה/את מרגיש/ה ככה,' שמעבירה את האשמה לתגובה של האדם השני במקום להכיר בהתנהגות שלכם."
+    },
+    "tags": ["apology", "repair", "accountability"],
+    "riskLevel": "low",
+    "order": 5
+  },
+  {
+    "id": "nvc_06",
+    "category": "non_violent_communication",
+    "question": {
+      "en": "How do I bring up difficult topics without starting a fight?",
+      "he": "איך מעלים נושאים קשים בלי להתחיל ריב?"
+    },
+    "expertAnswer": {
+      "en": "Use Gottman's 'softened startup': (1) Choose a calm moment, not during stress, (2) Start with something positive: 'I appreciate how hard you work,' (3) Describe the situation objectively, (4) Express your feeling and need, (5) Make a specific, positive request. Avoid starting with criticism or during transitions (arriving home, bedtime). Ask: 'Is now a good time to talk about something?'",
+      "he": "השתמשו ב'פתיחה רכה' של גוטמן: (1) בחרו רגע רגוע, לא בזמן לחץ, (2) התחילו עם משהו חיובי: 'אני מעריך/ה כמה קשה אתה/את עובד/ת', (3) תארו את המצב באופן אובייקטיבי, (4) הביעו את הרגש והצורך שלכם, (5) הציגו בקשה ספציפית וחיובית. הימנעו מלהתחיל בביקורת או בזמני מעבר (הגעה הביתה, שעת שינה). שאלו: 'עכשיו זה זמן טוב לדבר על משהו?'"
+    },
+    "tags": ["softened-startup", "timing", "approach"],
+    "riskLevel": "low",
+    "order": 6
+  },
+  {
+    "id": "er_01",
+    "category": "emotional_regulation",
+    "question": {
+      "en": "How can I calm myself down in the middle of an argument?",
+      "he": "איך אני יכול/ה להירגע באמצע ויכוח?"
+    },
+    "expertAnswer": {
+      "en": "Use the physiological sigh: two quick inhales through the nose followed by one long exhale through the mouth. This activates your parasympathetic nervous system within seconds. Other techniques: (1) Press your feet firmly into the ground (grounding), (2) Splash cold water on your face, (3) Count backward from 10, (4) Excuse yourself for a brief break using an agreed-upon signal with your partner.",
+      "he": "השתמשו באנחה הפיזיולוגית: שתי שאיפות מהירות דרך האף ולאחריהן נשיפה ארוכה אחת דרך הפה. זה מפעיל את מערכת העצבים הפאראסימפתטית תוך שניות. טכניקות נוספות: (1) לחצו את כפות הרגליים בחוזקה על הרצפה (הארקה), (2) שפשפו מים קרים על הפנים, (3) ספרו לאחור מ-10, (4) בקשו הפסקה קצרה תוך שימוש בסימן מוסכם מראש עם בן/בת הזוג."
+    },
+    "tags": ["calming", "breathing", "self-regulation"],
+    "riskLevel": "low",
+    "order": 1
+  },
+  {
+    "id": "er_02",
+    "category": "emotional_regulation",
+    "question": {
+      "en": "What should I do when I feel like shouting?",
+      "he": "מה לעשות כשאני מרגיש/ה שאני רוצה לצעוק?"
+    },
+    "expertAnswer": {
+      "en": "The urge to shout signals emotional overwhelm. Instead: (1) Pause and take three deep breaths, (2) Lower your voice deliberately — whispering can be more powerful than shouting, (3) If you can't control the urge, ask for a 10-minute break, (4) Use a physical release like squeezing a stress ball or walking, (5) Remember: shouting activates your partner's threat response, making resolution impossible.",
+      "he": "הדחף לצעוק מסמן הצפה רגשית. במקום: (1) עצרו וקחו שלוש נשימות עמוקות, (2) הורידו את הקול שלכם במכוון — לחישה יכולה להיות חזקה יותר מצעקה, (3) אם אתם לא יכולים לשלוט בדחף, בקשו הפסקה של 10 דקות, (4) השתמשו בשחרור פיזי כמו לחיצת כדור לחץ או הליכה, (5) זכרו: צעקות מפעילות את תגובת האיום של בן/בת הזוג, והופכות פתרון לבלתי אפשרי."
+    },
+    "tags": ["shouting", "anger", "de-escalation"],
+    "riskLevel": "medium",
+    "order": 2
+  },
+  {
+    "id": "er_03",
+    "category": "emotional_regulation",
+    "question": {
+      "en": "How do I manage anxiety about bringing up conflicts?",
+      "he": "איך מתמודדים עם חרדה לגבי העלאת קונפליקטים?"
+    },
+    "expertAnswer": {
+      "en": "Conflict avoidance often stems from fear of rejection or abandonment. To manage this: (1) Remind yourself that avoiding issues causes long-term damage, (2) Write down your main points before the conversation, (3) Practice with a trusted friend or therapist, (4) Start with smaller issues to build confidence, (5) Use a 'soft startup' approach, (6) Remember that healthy relationships include disagreement.",
+      "he": "הימנעות מקונפליקטים נובעת לרוב מפחד מדחייה או נטישה. כדי להתמודד: (1) הזכירו לעצמכם שהימנעות מבעיות גורמת נזק לטווח ארוך, (2) כתבו את הנקודות העיקריות לפני השיחה, (3) תרגלו עם חבר/ה אמין/ה או מטפל/ת, (4) התחילו עם נושאים קטנים יותר כדי לבנות ביטחון, (5) השתמשו בגישת 'פתיחה רכה', (6) זכרו שמערכות יחסים בריאות כוללות אי-הסכמה."
+    },
+    "tags": ["anxiety", "avoidance", "courage"],
+    "riskLevel": "low",
+    "order": 3
+  },
+  {
+    "id": "er_04",
+    "category": "emotional_regulation",
+    "question": {
+      "en": "How can I stop replaying arguments in my head?",
+      "he": "איך אני מפסיק/ה לשחזר ויכוחים בראש?"
+    },
+    "expertAnswer": {
+      "en": "Rumination keeps you stuck in negative emotional loops. To break the cycle: (1) Write down what happened and how you feel — journaling externalizes the thoughts, (2) Schedule a specific 'worry time' of 15 minutes, then consciously redirect, (3) Practice mindfulness meditation to observe thoughts without engaging, (4) Engage in physical activity to shift your nervous system state, (5) Talk it through with your partner when you're both calm.",
+      "he": "רומינציה (הרהור חוזר) שומרת אתכם תקועים בלולאות רגשיות שליליות. כדי לשבור את המעגל: (1) כתבו מה קרה ואיך אתם מרגישים — כתיבה ביומן מוציאה את המחשבות החוצה, (2) תזמנו 'זמן דאגה' ספציפי של 15 דקות, ואז הפנו מודעות במכוון, (3) תרגלו מדיטציית מיינדפולנס כדי להתבונן במחשבות בלי להיסחף, (4) עסקו בפעילות גופנית כדי לשנות את מצב מערכת העצבים, (5) דברו על זה עם בן/בת הזוג כשאתם שניכם רגועים."
+    },
+    "tags": ["rumination", "mindfulness", "journaling"],
+    "riskLevel": "low",
+    "order": 4
+  },
+  {
+    "id": "er_05",
+    "category": "emotional_regulation",
+    "question": {
+      "en": "What is 'emotional flooding' and how do I recover from it?",
+      "he": "מהי 'הצפה רגשית' ואיך מתאוששים ממנה?"
+    },
+    "expertAnswer": {
+      "en": "Emotional flooding is when your stress hormones overwhelm your ability to think clearly. Recovery requires: (1) Physically remove yourself from the situation, (2) Engage in self-soothing (deep breathing, progressive muscle relaxation), (3) Wait at least 20-30 minutes before re-engaging, (4) During recovery, avoid thinking about the argument — read, listen to music, or take a walk, (5) Return only when your heart rate is back to normal.",
+      "he": "הצפה רגשית היא כשהורמוני הלחץ שלכם מציפים את היכולת לחשוב בבהירות. התאוששות דורשת: (1) הרחקה פיזית מהמצב, (2) הרגעה עצמית (נשימות עמוקות, הרפיית שרירים מתקדמת), (3) המתנה של לפחות 20-30 דקות לפני חזרה לשיחה, (4) במהלך ההתאוששות, הימנעו מלחשוב על הוויכוח — קראו, הקשיבו למוזיקה, או צאו לטיול, (5) חזרו רק כשהדופק חזר לנורמלי."
+    },
+    "tags": ["flooding", "recovery", "self-soothing"],
+    "riskLevel": "medium",
+    "order": 5
+  },
+  {
+    "id": "rd_01",
+    "category": "relationship_dynamics",
+    "question": {
+      "en": "What are the most common conflict patterns in relationships?",
+      "he": "מהם דפוסי הקונפליקט הנפוצים ביותר ביחסים?"
+    },
+    "expertAnswer": {
+      "en": "The most common patterns are: (1) Demand-Withdraw: one partner pushes for discussion while the other retreats, (2) Mutual Avoidance: both avoid difficult topics until they explode, (3) Escalation: minor disagreements quickly intensify, (4) Criticism-Defensiveness cycle: one criticizes, the other defends without hearing, (5) Pursue-Distance: one seeks closeness while the other needs space. Recognizing your pattern is the first step to changing it.",
+      "he": "הדפוסים הנפוצים ביותר הם: (1) דרישה-נסיגה: בן/בת זוג אחד/ת דוחף/ת לדיון בעוד השני/ה נסוג/ה, (2) הימנעות הדדית: שניהם נמנעים מנושאים קשים עד שהם מתפוצצים, (3) הסלמה: אי-הסכמות קטנות מתגברות במהירות, (4) מעגל ביקורת-הגנה: אחד מבקר, השני מתגונן בלי לשמוע, (5) מרדף-ריחוק: אחד מחפש קרבה בעוד השני צריך מרחב. זיהוי הדפוס שלכם הוא הצעד הראשון לשינויו."
+    },
+    "tags": ["patterns", "demand-withdraw", "dynamics"],
+    "riskLevel": "low",
+    "order": 1
+  },
+  {
+    "id": "rd_02",
+    "category": "relationship_dynamics",
+    "question": {
+      "en": "How do we break the cycle of repeated arguments about the same topic?",
+      "he": "איך שוברים את מעגל הוויכוחים החוזרים על אותו נושא?"
+    },
+    "expertAnswer": {
+      "en": "Repeated arguments often signal an unmet underlying need. To break the cycle: (1) Identify the deeper issue — is it about respect, security, feeling valued? (2) Discuss the pattern itself, not just the content, (3) Create new agreements with specific, actionable steps, (4) Acknowledge progress and small wins, (5) Consider whether this is a 'perpetual problem' (69% of couple conflicts are) that needs to be managed, not solved.",
+      "he": "ויכוחים חוזרים לרוב מסמנים צורך בסיסי שלא נענה. כדי לשבור את המעגל: (1) זהו את הנושא העמוק יותר — האם מדובר בכבוד, ביטחון, תחושת ערך? (2) דונו בדפוס עצמו, לא רק בתוכן, (3) צרו הסכמות חדשות עם צעדים ספציפיים ובריים, (4) הכירו בהתקדמות ובהישגים קטנים, (5) שקלו האם זו 'בעיה מתמשכת' (69% מקונפליקטים בזוגות הם כאלה) שצריך לנהל, לא לפתור."
+    },
+    "tags": ["recurring", "perpetual-problems", "underlying-needs"],
+    "riskLevel": "low",
+    "order": 2
+  },
+  {
+    "id": "rd_03",
+    "category": "relationship_dynamics",
+    "question": {
+      "en": "What is the 'pursuer-distancer' dynamic and how can we change it?",
+      "he": "מהי הדינמיקה של 'רודף-מתרחק' ואיך אפשר לשנות אותה?"
+    },
+    "expertAnswer": {
+      "en": "In this dynamic, one partner (pursuer) seeks connection through discussion, while the other (distancer) withdraws to protect themselves. To change it: (1) The pursuer should give space without withdrawing love, (2) The distancer should commit to returning to the conversation within a set time, (3) Both acknowledge the pattern without blame, (4) The pursuer practices self-soothing instead of chasing, (5) The distancer practices sharing feelings in small doses.",
+      "he": "בדינמיקה זו, בן/בת זוג אחד/ת (הרודף/ת) מחפש/ת חיבור דרך שיחה, בעוד השני/ה (המתרחק/ת) נסוג/ה כדי להגן על עצמו/ה. כדי לשנות: (1) הרודף/ת צריך/ה לתת מרחב בלי למשוך אהבה, (2) המתרחק/ת צריך/ה להתחייב לחזור לשיחה בזמן קבוע, (3) שניהם מכירים בדפוס בלי האשמות, (4) הרודף/ת מתרגל/ת הרגעה עצמית במקום רדיפה, (5) המתרחק/ת מתרגל/ת לשתף רגשות במינונים קטנים."
+    },
+    "tags": ["pursuer-distancer", "attachment", "dynamics"],
+    "riskLevel": "low",
+    "order": 3
+  },
+  {
+    "id": "rd_04",
+    "category": "relationship_dynamics",
+    "question": {
+      "en": "How do different attachment styles affect conflict behavior?",
+      "he": "איך סגנונות היקשרות שונים משפיעים על התנהגות בקונפליקט?"
+    },
+    "expertAnswer": {
+      "en": "Secure attachment: can express needs and hear partner's perspective. Anxious attachment: fears abandonment, may escalate to get attention. Avoidant attachment: shuts down, withdraws, minimizes emotions. Disorganized: alternates between pursuing and withdrawing. Understanding your styles helps you: (1) Not take reactions personally, (2) Communicate in ways your partner can receive, (3) Develop strategies that work for both styles.",
+      "he": "היקשרות בטוחה: יכול/ה להביע צרכים ולשמוע את הפרספקטיבה של בן/בת הזוג. היקשרות חרדה: פוחד/ת מנטישה, עשוי/ה להסלים כדי לקבל תשומת לב. היקשרות נמנעת: נסגר/ת, נסוג/ה, ממזער/ת רגשות. לא מאורגן/ת: מתחלף/ת בין רדיפה לנסיגה. הבנת הסגנונות שלכם עוזרת לכם: (1) לא לקחת תגובות באופן אישי, (2) לתקשר בדרכים שבן/בת הזוג יכול/ה לקבל, (3) לפתח אסטרטגיות שעובדות לשני הסגנונות."
+    },
+    "tags": ["attachment", "styles", "understanding"],
+    "riskLevel": "low",
+    "order": 4
+  },
+  {
+    "id": "rd_05",
+    "category": "relationship_dynamics",
+    "question": {
+      "en": "How do we rebuild trust after a major breach?",
+      "he": "איך בונים מחדש אמון לאחר הפרה משמעותית?"
+    },
+    "expertAnswer": {
+      "en": "Trust rebuilding requires: (1) Full transparency — the offending partner must be open about their actions, (2) Patience — trust takes much longer to rebuild than to break, (3) Consistent follow-through on promises, (4) The hurt partner must be allowed to express pain without the other becoming defensive, (5) Professional guidance is strongly recommended, (6) Both partners must commit to the process. Research shows it typically takes 1-2 years to rebuild substantial trust.",
+      "he": "בניית אמון מחדש דורשת: (1) שקיפות מלאה — בן/בת הזוג הפוגע/ת חייב/ת להיות פתוח/ה לגבי מעשיו/ה, (2) סבלנות — אמון לוקח הרבה יותר זמן לבנות מאשר לשבור, (3) עמידה עקבית בהבטחות, (4) לבן/בת הזוג הפגוע/ה צריכה להיות אפשרות להביע כאב בלי שהשני/ה יתגונן, (5) הדרכה מקצועית מומלצת מאוד, (6) שני בני הזוג חייבים להתחייב לתהליך. מחקרים מראים שלוקח בדרך כלל 1-2 שנים לבנות מחדש אמון משמעותי."
+    },
+    "tags": ["trust", "repair", "commitment"],
+    "riskLevel": "medium",
+    "order": 5
+  },
+  {
+    "id": "tes_01",
+    "category": "truth_and_emotional_safety",
+    "question": {
+      "en": "How do I create emotional safety during difficult conversations?",
+      "he": "איך יוצרים ביטחון רגשי במהלך שיחות קשות?"
+    },
+    "expertAnswer": {
+      "en": "Emotional safety means both partners can be vulnerable without fear of punishment. Create it by: (1) Agreeing on ground rules (no name-calling, no bringing up past resolved issues), (2) Validating emotions before problem-solving, (3) Using a gentle tone even when frustrated, (4) Thanking your partner for sharing difficult feelings, (5) Never using shared vulnerabilities as weapons, (6) Following through on commitments made during conversations.",
+      "he": "ביטחון רגשי משמעו ששני בני הזוג יכולים להיות פגיעים בלי פחד מענישה. צרו אותו על ידי: (1) הסכמה על כללי יסוד (בלי קללות, בלי להעלות נושאים שנפתרו בעבר), (2) אימות רגשות לפני פתרון בעיות, (3) שימוש בטון עדין גם כשמתוסכלים, (4) הודיה לבן/בת הזוג על שיתוף רגשות קשים, (5) אף פעם לא להשתמש בפגיעויות משותפות כנשק, (6) עמידה בהתחייבויות שנעשו במהלך שיחות."
+    },
+    "tags": ["emotional-safety", "vulnerability", "ground-rules"],
+    "riskLevel": "low",
+    "order": 1
+  },
+  {
+    "id": "tes_02",
+    "category": "truth_and_emotional_safety",
+    "question": {
+      "en": "What is stonewalling and how does it damage relationships?",
+      "he": "מהו 'סטונוולינג' (התעלמות) ואיך זה פוגע ביחסים?"
+    },
+    "expertAnswer": {
+      "en": "Stonewalling is withdrawing from interaction — refusing to respond, giving the silent treatment, or walking away without explanation. It's often a response to emotional flooding, not intentional cruelty. However, it's one of Gottman's strongest predictors of relationship failure. If you tend to stonewall: (1) Recognize it as a stress response, (2) Learn to say 'I need a break but I'll come back,' (3) Use self-soothing during the break. If your partner stonewalls: avoid pursuing, and ask calmly when they'll be ready to talk.",
+      "he": "סטונוולינג הוא נסיגה מאינטראקציה — סירוב להגיב, מתן 'שתיקה עונשית', או עזיבה בלי הסבר. זה לרוב תגובה להצפה רגשית, לא אכזריות מכוונת. עם זאת, זה אחד המנבאים החזקים ביותר של גוטמן לכישלון יחסים. אם אתם נוטים לסטונוולינג: (1) הכירו בזה כתגובת לחץ, (2) למדו לומר 'אני צריך/ה הפסקה אבל אני אחזור', (3) השתמשו בהרגעה עצמית במהלך ההפסקה. אם בן/בת הזוג שלכם מסתגר/ת: הימנעו מרדיפה, ושאלו ברוגע מתי הם/ן יהיו מוכנים/ות לדבר."
+    },
+    "tags": ["stonewalling", "four-horsemen", "withdrawal"],
+    "riskLevel": "medium",
+    "order": 2
+  },
+  {
+    "id": "tes_03",
+    "category": "truth_and_emotional_safety",
+    "question": {
+      "en": "How do I validate my partner's feelings even when I disagree?",
+      "he": "איך מאמתים את רגשות בן/בת הזוג גם כשלא מסכימים?"
+    },
+    "expertAnswer": {
+      "en": "Validation doesn't mean agreement — it means acknowledging their emotional experience is real and valid. Try phrases like: 'I can see this is really important to you,' 'That must feel frustrating,' 'Your feelings make sense given how you see it.' Avoid: 'You shouldn't feel that way,' 'That's not a big deal,' 'You're overreacting.' Validation reduces defensiveness and opens the door to productive dialogue.",
+      "he": "אימות לא אומר הסכמה — הוא אומר הכרה בכך שהחוויה הרגשית שלהם אמיתית ותקפה. נסו ביטויים כמו: 'אני רואה שזה ממש חשוב לך', 'זה בטח מרגיש מתסכל', 'הרגשות שלך הגיוניים בהינתן איך שאת/ה רואה את זה.' הימנעו מ: 'אתה/את לא צריך/ה להרגיש ככה', 'זה לא כזה עניין גדול', 'אתה/את מגזים/ה.' אימות מפחית התגוננות ופותח דלת לדיאלוג פרודוקטיבי."
+    },
+    "tags": ["validation", "empathy", "emotional-safety"],
+    "riskLevel": "low",
+    "order": 3
+  },
+  {
+    "id": "tes_04",
+    "category": "truth_and_emotional_safety",
+    "question": {
+      "en": "How do we handle conversations about past hurts?",
+      "he": "איך מנהלים שיחות על פגיעות מהעבר?"
+    },
+    "expertAnswer": {
+      "en": "Past hurts require careful handling: (1) Don't bring them up during current arguments, (2) Set aside dedicated time for processing, (3) The hurt partner shares their experience while the other listens without defending, (4) Focus on healing, not re-litigating who was right, (5) Ask: 'What do you need from me now regarding that experience?' (6) Accept that some wounds need multiple conversations to heal. If past hurts keep resurfacing, consider couples therapy.",
+      "he": "פגיעות מהעבר דורשות טיפול זהיר: (1) אל תעלו אותן במהלך ויכוחים נוכחיים, (2) הקדישו זמן ייעודי לעיבוד, (3) בן/בת הזוג הפגוע/ה משתף/ת את החוויה בעוד השני/ה מקשיב/ה בלי להתגונן, (4) התמקדו בריפוי, לא בדיון מחודש מי צדק, (5) שאלו: 'מה את/ה צריך/ה ממני עכשיו לגבי החוויה הזו?', (6) קבלו שחלק מהפצעים צריכים שיחות מרובות כדי להירפא. אם פגיעות מהעבר ממשיכות לצוף, שקלו טיפול זוגי."
+    },
+    "tags": ["past-hurts", "healing", "processing"],
+    "riskLevel": "medium",
+    "order": 4
+  },
+  {
+    "id": "tes_05",
+    "category": "truth_and_emotional_safety",
+    "question": {
+      "en": "What role does honesty play in healthy conflict resolution?",
+      "he": "מה תפקיד הכנות בפתרון קונפליקטים בריא?"
+    },
+    "expertAnswer": {
+      "en": "Honesty is essential but must be delivered with kindness. Radical honesty without empathy becomes cruelty. Practice 'compassionate honesty': (1) Be truthful about your feelings and needs, (2) Own your part in the conflict, (3) Share concerns before they become resentments, (4) Distinguish between being honest and being hurtful — 'I'm frustrated' is honest; 'You're the most selfish person I know' is an attack disguised as honesty.",
+      "he": "כנות היא חיונית אבל חייבת להיות מועברת בעדינות. כנות רדיקלית בלי אמפתיה הופכת לאכזריות. תרגלו 'כנות מלאת חמלה': (1) היו כנים לגבי הרגשות והצרכים שלכם, (2) קחו אחריות על החלק שלכם בקונפליקט, (3) שתפו דאגות לפני שהן הופכות לטינה, (4) הבדילו בין להיות כנים לבין לפגוע — 'אני מתוסכל/ת' זו כנות; 'אתה/את האדם הכי אנוכי שאני מכיר/ה' זו התקפה במסווה של כנות."
+    },
+    "tags": ["honesty", "compassion", "truth"],
+    "riskLevel": "low",
+    "order": 5
+  },
+  {
+    "id": "prb_01",
+    "category": "professional_risk_boundaries",
+    "question": {
+      "en": "When should we consider professional couples therapy?",
+      "he": "מתי כדאי לשקול טיפול זוגי מקצועי?"
+    },
+    "expertAnswer": {
+      "en": "Consider therapy when: (1) The same conflicts repeat without resolution, (2) Communication has broken down — you can't talk without fighting, (3) Trust has been seriously damaged, (4) One or both feel contempt toward the other, (5) You're considering separation, (6) Intimacy has significantly decreased, (7) External stressors (finances, parenting) are straining the relationship. Don't wait until the relationship is in crisis — early intervention has much better outcomes.",
+      "he": "שקלו טיפול כאשר: (1) אותם קונפליקטים חוזרים בלי פתרון, (2) התקשורת התמוטטה — אי אפשר לדבר בלי לריב, (3) האמון נפגע באופן רציני, (4) אחד או שניכם מרגישים בוז כלפי השני, (5) אתם שוקלים פרידה, (6) האינטימיות ירדה משמעותית, (7) לחצים חיצוניים (כספים, הורות) מעמיסים על היחסים. אל תחכו עד שהיחסים במשבר — התערבות מוקדמת מביאה לתוצאות הרבה יותר טובות."
+    },
+    "tags": ["therapy", "professional-help", "boundaries"],
+    "riskLevel": "low",
+    "order": 1
+  },
+  {
+    "id": "prb_02",
+    "category": "professional_risk_boundaries",
+    "question": {
+      "en": "What are the warning signs that conflict has become abusive?",
+      "he": "מהם סימני האזהרה שקונפליקט הפך להתעללות?"
+    },
+    "expertAnswer": {
+      "en": "Abuse differs from conflict. Warning signs include: (1) Physical intimidation or violence, (2) Threats to harm self, partner, children, or pets, (3) Controlling behavior (isolating from friends/family, monitoring phone), (4) Constant belittling or humiliation, (5) Financial control, (6) Gaslighting (making you doubt your reality), (7) Fear of your partner's reactions. If any of these apply, this app cannot substitute for professional help. Contact a domestic violence hotline immediately.",
+      "he": "התעללות שונה מקונפליקט. סימני אזהרה כוללים: (1) הפחדה פיזית או אלימות, (2) איומים לפגוע בעצמך, בבן/בת זוג, בילדים, או בחיות מחמד, (3) התנהגות שולטנית (בידוד מחברים/משפחה, מעקב אחרי הטלפון), (4) השפלה והקטנה מתמדת, (5) שליטה כלכלית, (6) גזלייטינג (גרימה לכם לפקפק במציאות שלכם), (7) פחד מתגובות בן/בת הזוג. אם אחד מאלה רלוונטי, האפליקציה הזו אינה תחליף לעזרה מקצועית. פנו לקו חירום לאלימות במשפחה מיד."
+    },
+    "tags": ["abuse", "safety", "red-flags"],
+    "riskLevel": "high",
+    "order": 2
+  },
+  {
+    "id": "prb_03",
+    "category": "professional_risk_boundaries",
+    "question": {
+      "en": "How do I set healthy boundaries with my partner?",
+      "he": "איך מציבים גבולות בריאים עם בן/בת הזוג?"
+    },
+    "expertAnswer": {
+      "en": "Healthy boundaries protect your wellbeing while respecting the relationship. Steps: (1) Identify what you need (e.g., 'I need 30 minutes alone after work'), (2) Communicate clearly and calmly, (3) Use 'I' statements rather than 'you' demands, (4) Be consistent — boundaries mean nothing if not maintained, (5) Respect your partner's boundaries equally, (6) Negotiate when boundaries conflict, (7) Boundaries are not punishments — they're self-care. A boundary sounds like: 'I won't continue this conversation if there's yelling.'",
+      "he": "גבולות בריאים מגנים על הרווחה שלכם תוך כבוד למערכת היחסים. צעדים: (1) זהו מה שאתם צריכים (למשל, 'אני צריך/ה 30 דקות לבד אחרי העבודה'), (2) תקשרו בבהירות ורוגע, (3) השתמשו במשפטי 'אני' במקום דרישות 'אתה', (4) היו עקביים — גבולות לא שווים כלום אם לא שומרים עליהם, (5) כבדו את הגבולות של בן/בת הזוג באופן שווה, (6) נהלו משא ומתן כשגבולות מתנגשים, (7) גבולות אינם עונשים — הם טיפול עצמי. גבול נשמע כמו: 'אני לא אמשיך את השיחה הזו אם יש צעקות.'"
+    },
+    "tags": ["boundaries", "self-care", "communication"],
+    "riskLevel": "low",
+    "order": 3
+  },
+  {
+    "id": "prb_04",
+    "category": "professional_risk_boundaries",
+    "question": {
+      "en": "What should we do if conflicts become more frequent or intense over time?",
+      "he": "מה עלינו לעשות אם הקונפליקטים הופכים תכופים או עזים יותר עם הזמן?"
+    },
+    "expertAnswer": {
+      "en": "Increasing frequency or intensity is a warning sign. Action steps: (1) Track conflicts — noting triggers, frequency, and outcomes helps identify patterns, (2) Assess whether external stressors are contributing, (3) Have a meta-conversation about the pattern: 'I've noticed we're fighting more. Can we talk about why?', (4) Re-establish ground rules, (5) Prioritize positive interactions — Gottman recommends a 5:1 ratio of positive to negative interactions, (6) Seek professional help if the trend continues.",
+      "he": "תדירות או עוצמה גוברת הם סימן אזהרה. צעדים: (1) עקבו אחרי קונפליקטים — רישום טריגרים, תדירות ותוצאות עוזר לזהות דפוסים, (2) בדקו האם לחצים חיצוניים תורמים, (3) נהלו מטא-שיחה על הדפוס: 'שמתי לב שאנחנו רבים יותר. אפשר לדבר על למה?', (4) קבעו מחדש כללי יסוד, (5) העדיפו אינטראקציות חיוביות — גוטמן ממליץ על יחס של 5:1 בין אינטראקציות חיוביות לשליליות, (6) פנו לעזרה מקצועית אם המגמה ממשיכה."
+    },
+    "tags": ["escalation", "patterns", "professional-help"],
+    "riskLevel": "medium",
+    "order": 4
+  },
+  {
+    "id": "prb_05",
+    "category": "professional_risk_boundaries",
+    "question": {
+      "en": "How do I know if I'm in an emotionally unsafe relationship?",
+      "he": "איך אני יודע/ת אם אני במערכת יחסים שאינה בטוחה רגשית?"
+    },
+    "expertAnswer": {
+      "en": "Signs of an emotionally unsafe relationship: (1) Walking on eggshells — constantly monitoring what you say, (2) Your feelings are regularly dismissed or mocked, (3) You feel worse about yourself than before the relationship, (4) Your partner uses your vulnerabilities against you, (5) You've become isolated from support systems, (6) You feel afraid to disagree, (7) Your partner blames you for everything. If you recognize these patterns, reach out to a trusted friend, therapist, or support line. Your safety and wellbeing come first.",
+      "he": "סימנים למערכת יחסים שאינה בטוחה רגשית: (1) הליכה על ביצים — ניטור מתמיד של מה שאתם אומרים, (2) הרגשות שלכם נדחים או נלעגים באופן קבוע, (3) אתם מרגישים גרוע יותר לגבי עצמכם מאשר לפני מערכת היחסים, (4) בן/בת הזוג שלכם משתמש/ת בפגיעויות שלכם נגדכם, (5) נבודדתם ממערכות תמיכה, (6) אתם מפחדים לא להסכים, (7) בן/בת הזוג שלכם מאשים/ה אתכם בהכל. אם אתם מזהים את הדפוסים האלה, פנו לחבר/ה אמין/ה, מטפל/ת, או קו תמיכה. הבטיחות והרווחה שלכם קודמות."
+    },
+    "tags": ["emotional-safety", "red-flags", "support"],
+    "riskLevel": "high",
+    "order": 5
+  }
+]

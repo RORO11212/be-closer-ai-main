@@ -1,0 +1,279 @@
+PROMPT #5 — Remote JSON Content Engine (Firestore) + Flow Runner (Expo, Production MVP)
+
+Implement a production-ready Content Engine that loads remote JSON configs from Firestore (contentConfigs/*), validates them, caches last-known-good locally, and runs a dynamic guided flow inside Live Session. Replace temporary hardcoded questions.
+
+HARD RULES
+- Expo React Native (TypeScript) only
+- Firestore contentConfigs/* is runtime source of truth
+- Content must support bilingual fields {he,en}
+- Must include runtime validation + safe fallback
+- Must support versioning
+- Do NOT implement therapist features
+- Do NOT call OpenAI here
+
+----------------------------------------------------
+
+1) Firestore Docs to Load
+
+Read these Firestore docs (each contains version, json, updatedAt):
+
+- contentConfigs/question_bank
+- contentConfigs/flows
+- contentConfigs/scoring_rules
+- contentConfigs/repair_tasks
+- contentConfigs/ai_report_schema
+- contentConfigs/app_config
+
+If Firestore doc invalid or missing:
+- fallback to cached last-known-good version
+- if no cache exists → show safe error screen
+
+----------------------------------------------------
+
+2) JSON STRUCTURES
+
+### question_bank.json
+
+{
+  "questions": [
+    {
+      "questionId": "emotion_now",
+      "type": "text|single|multi|scale",
+      "text": { "he": "string", "en": "string" },
+      "helperText": { "he": "string", "en": "string" },
+      "choices": [
+        {
+          "value": "string",
+          "label": { "he": "string", "en": "string" }
+        }
+      ],
+      "validation": {
+        "required": true,
+        "minLength": 0,
+        "maxLength": 280,
+        "scale": { "min": 1, "max": 5, "step": 1 }
+      }
+    }
+  ]
+}
+
+Rules:
+- choices only required for single or multi
+- scale validation only required for scale type
+- questionId must be unique
+
+----------------------------------------------------
+
+### flows.json
+
+{
+  "flows": [
+    {
+      "flowId": "live_conflict_v1",
+      "startStepId": "s1",
+      "steps": [
+        {
+          "stepId": "s1",
+          "questionId": "emotion_now",
+          "next": [
+            { "when": { "eq": "angry" }, "goTo": "break_1" },
+            { "when": { "any": true }, "goTo": "s2" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+Rules:
+- every step.questionId must exist in question_bank
+- branching rules support:
+  eq
+  includes
+  any
+- exactly one branch must match
+
+----------------------------------------------------
+
+### scoring_rules.json
+
+{
+  "rules": {
+    "autoBreak": {
+      "heatStateTriggers": ["dangerous"],
+      "highSustainedSeconds": 10
+    }
+  }
+}
+
+----------------------------------------------------
+
+### repair_tasks.json
+
+{
+  "tasks": [
+    {
+      "taskId": "repair_1",
+      "title": { "he": "string", "en": "string" },
+      "description": { "he": "string", "en": "string" },
+      "durationMinutes": 5,
+      "tags": ["string"]
+    }
+  ]
+}
+
+----------------------------------------------------
+
+### ai_report_schema.json
+
+{
+  "requiredKeys": [
+    "title",
+    "situation_summary",
+    "what_to_do_now",
+    "questions_to_ask_next",
+    "micro_script",
+    "repair_suggestion",
+    "risk_flag",
+    "language"
+  ]
+}
+
+----------------------------------------------------
+
+### app_config.json
+
+{
+  "defaults": {
+    "flowId": "live_conflict_v1"
+  },
+  "limits": {
+    "maxAnswerLength": 280
+  }
+}
+
+----------------------------------------------------
+
+3) Validation + Caching (CRITICAL)
+
+Use Zod for runtime validation of every config.
+
+Cache last-known-good configs in AsyncStorage:
+
+Key format:
+contentConfigs:<docId>:v<version>
+
+Store version map to detect updates.
+
+Loading sequence:
+1. Fetch from Firestore
+2. Validate with Zod
+3. If valid → cache + use
+4. If invalid → fallback to cached version
+5. If cache missing → show safe content unavailable screen
+
+Add Settings option:
+"Force Refresh Content" → clears cache and refetches
+
+----------------------------------------------------
+
+4) Content Engine Module
+
+Create folder:
+src/contentEngine/
+
+Expose functions:
+
+loadContentBundle()
+getQuestion(bundle, questionId)
+getFlow(bundle, flowId)
+validateAnswer(question, value)
+getNextStep(flow, stepId, answerValue)
+
+ContentBundle must include:
+questionBank
+flows
+scoringRules
+repairTasks
+aiReportSchema
+appConfig
+versionMap
+
+----------------------------------------------------
+
+5) Live Session Integration
+
+When session starts:
+- load bundle
+- choose flowId from app_config.defaults.flowId
+- set currentStepId = flow.startStepId
+- write sessions.lastStepId
+
+Dynamic rendering:
+Render UI based on question.type:
+text input
+single select
+multi select
+scale slider
+
+Language must follow current app language.
+
+----------------------------------------------------
+
+On Submit Answer:
+- validate input
+- append to Firestore sessions.answers[]:
+
+{
+  stepId,
+  questionId,
+  type,
+  value,
+  ts
+}
+
+- compute next step
+- update sessions.lastStepId
+- navigate to next step
+
+If step triggers break OR scoring_rules triggers autoBreak:
+- navigate to Break Screen
+- resume flow afterwards
+
+----------------------------------------------------
+
+6) Testing Requirements
+
+Must test:
+- Zod validation rejects invalid config
+- Flow branching logic works
+- Validation rules enforce required + max length
+
+----------------------------------------------------
+
+7) Acceptance Checklist
+
+✔ App loads configs from Firestore
+✔ Cached fallback works
+✔ Live Session uses dynamic questions
+✔ Answers stored correctly
+✔ Language switching works
+✔ Force refresh works
+
+----------------------------------------------------
+
+DELIVERABLES
+
+- contentEngine module
+- Zod validators
+- AsyncStorage caching
+- Live session integration
+- Unit tests
+- README explaining safe content updates
+
+IMPORTANT:
+Create minimal placeholder Firestore configs:
+1 flow
+3 questions
+
+Full bilingual content will be seeded later.

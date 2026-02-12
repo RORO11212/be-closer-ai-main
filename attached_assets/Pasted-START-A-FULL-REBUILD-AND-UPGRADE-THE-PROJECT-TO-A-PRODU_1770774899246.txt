@@ -1,0 +1,218 @@
+START A FULL REBUILD AND UPGRADE THE PROJECT TO A PRODUCTION QUALITY MOBILE APPLICATION.
+
+PROJECT NAME:
+Couple Conflict Coach
+
+CORE IDEA:
+A single-phone shared mobile app that helps couples during arguments using guided emotional communication flows, decibel-based escalation detection, structured AI feedback, and relationship improvement exercises.
+
+CRITICAL RULES:
+	•	This MUST be a native mobile app using React Native with Expo.
+	•	DO NOT build a PWA or web application.
+	•	The architecture must be scalable and production ready.
+	•	The application must be content-driven using remote JSON configuration.
+	•	The app must support localization based on device language automatically.
+	•	Privacy and safety must be prioritized.
+	•	The code must be clean, modular, and maintainable.
+	•	Use TypeScript everywhere.
+
+TECH STACK:
+
+Frontend:
+	•	React Native (Expo)
+	•	TypeScript
+	•	React Navigation
+	•	Zustand or Redux for state management
+	•	i18n localization system
+	•	Component-based design system
+
+Backend:
+	•	Firebase Authentication
+	•	Firebase Firestore database
+	•	Firebase Cloud Functions
+	•	Secure server-side OpenAI integration
+	•	Push notifications using Firebase Messaging
+
+Subscriptions:
+	•	Apple App Store + Google Play In-App Purchases
+	•	Entitlement verification server-side
+
+AI Integration:
+	•	OpenAI API for relationship report generation
+	•	Must support Hebrew and English responses
+	•	API keys stored ONLY in server environment
+
+APP FLOW OVERVIEW:
+	1.	Onboarding
+	2.	Home Dashboard
+	3.	Live Conflict Mode
+	4.	Guided Break Mode
+	5.	Question Flow Engine
+	6.	Session Summary
+	7.	AI Relationship Report
+	8.	History & Insights
+	9.	Training & Exercises
+	10.	Settings & Privacy
+
+LOCALIZATION SYSTEM (EXTREMELY IMPORTANT):
+	•	Automatically detect device language.
+	•	Supported languages minimum:
+	•	Hebrew
+	•	English
+	•	The entire app UI must translate automatically.
+	•	AI prompts MUST be generated in the same language as device UI.
+	•	AI responses MUST be returned in same language.
+
+Implement translation files:
+
+/locales/en.json
+/locales/he.json
+
+NO HARDCODED TEXT ANYWHERE.
+
+Include manual language override in settings.
+
+LIVE CONFLICT MODE:
+
+Implement:
+	•	Real-time decibel detection using microphone
+	•	Detect escalation levels
+	•	NEVER record or store audio
+	•	Only store decibel metrics
+
+Features:
+	•	Visual heat meter
+	•	Escalation detection algorithm
+	•	Auto trigger calming break screen
+	•	Start / Pause / Resume session
+	•	Save session data to Firestore
+
+GUIDED QUESTION FLOW ENGINE:
+
+The entire communication flow MUST be content driven using JSON.
+
+Create remote editable configuration stored in Firestore:
+
+/content/question_bank.json
+/content/flows.json
+/content/scoring_rules.json
+/content/repair_tasks.json
+/content/ai_report_schema.json
+/content/app_config.json
+
+Implement a content engine that:
+	•	Dynamically loads question steps
+	•	Handles branching logic
+	•	Supports multiple response types
+	•	Validates JSON schema
+	•	Handles fallback safely if JSON invalid
+
+AI RELATIONSHIP REPORT SYSTEM:
+
+Create Firebase Cloud Function:
+
+POST /generateReport
+
+Input:
+	•	session summary JSON
+	•	user answers
+	•	escalation metrics
+	•	selected language
+
+Processing:
+	•	Call OpenAI Chat Completion API
+	•	Follow strict ai_report_schema.json format
+	•	Validate output before returning
+	•	Include retry and error fallback
+
+Output:
+	•	Structured relationship insight report
+	•	Emotional pattern detection
+	•	Repair suggestions
+	•	Communication exercises
+	•	Safety flags if escalation dangerous
+
+REMINDERS AND HABIT TRAINING:
+
+Implement:
+	•	Daily relationship practice reminders
+	•	Weekly relationship check-in exercises
+	•	Monthly reflection prompts
+	•	Push notifications
+
+SUBSCRIPTION SYSTEM:
+
+Free Tier:
+	•	Basic live conflict session
+	•	Limited AI report
+
+Premium Tier:
+	•	Full AI analysis
+	•	History tracking
+	•	Advanced exercises
+	•	Insights analytics
+
+Implement:
+	•	Entitlement checks
+	•	Locked premium screens
+	•	Secure subscription verification
+
+DESIGN SYSTEM (VERY HIGH QUALITY):
+
+Create full UI theme system:
+
+/src/theme
+
+Include:
+	•	Typography scale
+	•	Spacing tokens
+	•	Color palette optimized for emotional calmness
+	•	Rounded component styles
+	•	Consistent button variants
+	•	Card layouts
+	•	Smooth animations
+
+The app must feel premium, modern, and emotionally safe.
+
+PRIVACY & SAFETY FEATURES:
+	•	NO audio storage
+	•	Only store metrics + short text inputs
+	•	Add user data deletion feature
+	•	Add privacy explanation screen
+	•	Add safety escalation detection warnings
+
+DATA STORAGE:
+
+Firestore Collections:
+	•	users
+	•	couples
+	•	sessions
+	•	reports
+	•	subscriptions
+	•	contentConfigs
+
+ADMIN CONTENT MANAGEMENT:
+
+Implement remote content versioning so JSON flows can be updated without app store update.
+
+TESTING REQUIREMENTS:
+	•	JSON schema validation tests
+	•	Flow engine test
+	•	AI response format validation
+
+PROJECT OUTPUT REQUIREMENTS:
+
+Deliver:
+	•	Fully runnable Expo React Native project
+	•	Clean modular folder structure
+	•	Firebase setup instructions
+	•	Environment variable setup guide
+	•	AI integration setup guide
+	•	Build & deployment instructions for App Store and Play Store
+	•	Sample placeholder JSON content ready for editing
+
+IMPORTANT FINAL RULE:
+
+This must be built as a scalable real production-ready mobile application, not a prototype or demo.
+
+BEGIN FULL IMPLEMENTATION.

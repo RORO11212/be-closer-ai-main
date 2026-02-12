@@ -1,0 +1,169 @@
+Live Session Persistence + Heat Logic + Answers (Expo + Firestore, Production MVP)
+
+Upgrade the Live Conflict Mode into a production-quality session system that reliably saves session data and supports guided steps/answers (without building the full content engine yet).
+
+SCOPE
+	•	Expo React Native (TypeScript) mobile app only.
+	•	Firebase Auth + Firestore only.
+	•	Keep “NO audio storage” rule. Only store numeric metrics + user-entered short text.
+	•	Do NOT implement therapist sharing yet.
+	•	Do NOT implement remote contentConfigs flow engine yet (we’ll do that next).
+	•	You MAY add a temporary “mini flow” of 3–5 hardcoded questions ONLY for testing persistence (but keep all UI strings in i18n).
+
+⸻
+
+A) SESSION DATA MODEL (Firestore)
+
+Use collection: sessions/{sessionId} with EXACT fields:
+	•	uid: string
+	•	language: “he” | “en”
+	•	startedAt: Timestamp
+	•	endedAt?: Timestamp
+	•	durationSeconds?: number
+	•	heatState: “calm” | “rising” | “high” | “dangerous”
+	•	avgLevel: number
+	•	peakLevel: number
+	•	timeInHigh: number
+	•	timeInDangerous: number
+	•	breakCount: number
+	•	lastStepId?: string
+	•	answers: Array<{
+stepId: string,
+questionId: string,
+type: “text” | “single” | “multi” | “scale”,
+value: any,
+ts: Timestamp
+}>
+	•	createdAt: Timestamp
+	•	updatedAt: Timestamp
+
+Rule: answers max length 200.
+
+⸻
+
+B) LIVE SESSION LIFECYCLE (MUST BE CORRECT)
+
+Implement functions:
+	1.	createSession()
+
+	•	create doc immediately when user presses “Start Session”
+	•	set startedAt, uid, language, defaults (avgLevel=0, peakLevel=0, timeInHigh=0, timeInDangerous=0, breakCount=0, heatState=“calm”, answers=[])
+
+	2.	updateSessionMetrics()
+
+	•	every X seconds (e.g. 1s or 2s), update in-memory metrics
+	•	write to Firestore in a throttled way (e.g. every 10–15 seconds) to reduce costs
+	•	always update peakLevel if new peak found
+	•	update avgLevel as running average
+
+	3.	endSession()
+
+	•	set endedAt + durationSeconds + final metrics
+	•	ensure final write succeeds even if user closes screen (use try/catch + retry once)
+
+⸻
+
+C) HEAT STATE ALGORITHM (STABLE, NO FLICKER)
+
+Implement heat levels based on smoothed loudness:
+	•	Use smoothing (EMA or moving average) on loudness values.
+	•	Use hysteresis:
+	•	Require sustained level above threshold for N seconds to move up.
+	•	Require sustained level below threshold for M seconds to move down.
+
+Define thresholds (tunable constants):
+	•	calm < T1
+	•	rising >= T1 < T2
+	•	high >= T2 < T3
+	•	dangerous >= T3
+
+Also store:
+	•	timeInHigh accumulates seconds when heatState == high
+	•	timeInDangerous accumulates seconds when heatState == dangerous
+
+Break trigger:
+	•	If heatState becomes “high” for >= 10 seconds OR “dangerous” immediately:
+	•	show Break Mode screen
+	•	increment breakCount
+	•	during Break, pause the session timer but keep session open
+
+Note: If you cannot guarantee real dB calibration, label it as “Voice Level (0–100)” and map thresholds accordingly, but be consistent.
+
+⸻
+
+D) GUIDED STEPS + ANSWERS (TEMP TEST FLOW)
+
+Add a minimal guided step sequence inside the session for now (hardcoded IDs but i18n text):
+
+Example steps:
+	•	stepId: “check_in_1” (questionId: “emotion_now”, type: “single”, values: calm / stressed / angry / hurt)
+	•	stepId: “need_1” (questionId: “need_now”, type: “text”)
+	•	stepId: “boundary_1” (questionId: “pause_request”, type: “single”, values: yes/no)
+
+Requirements:
+	•	Render these steps in-session (simple wizard)
+	•	When user answers, append to sessions.answers[] and update lastStepId
+	•	Keep answers short; show character limits on text
+	•	All strings via i18n
+
+⸻
+
+E) HISTORY LIST (MVP)
+
+Create/upgrade History screen to list sessions:
+
+Query:
+	•	sessions where uid == current uid
+	•	orderBy startedAt desc
+Show:
+	•	date/time
+	•	duration
+	•	avgLevel / peakLevel
+	•	breakCount
+
+Tap a session:
+	•	show Session Details screen:
+	•	metrics
+	•	heat timeline summary (timeInHigh/timeInDangerous)
+	•	answers list
+
+⸻
+
+F) PRIVACY UI
+
+Add a small note on Session screen:
+	•	“No audio is recorded or stored. Only voice intensity metrics.”
+
+Add Settings toggle:
+	•	“Delete all my data”
+	•	deletes user’s sessions, reports, couples doc, and user profile (with confirmation)
+
+⸻
+
+G) TESTS (MINIMAL)
+
+Add tests:
+	1.	heat state transitions (hysteresis works)
+	2.	session create/end writes expected shape (mock Firestore)
+
+⸻
+
+H) ACCEPTANCE CHECKLIST (MUST PASS)
+	1.	Start Session → creates sessions doc immediately
+	2.	Loudness changes update heatState and peakLevel
+	3.	Break Mode triggers properly and breakCount increments
+	4.	Answers append correctly to Firestore and lastStepId updates
+	5.	End Session → endedAt and durationSeconds saved
+	6.	History shows recent sessions and details
+	7.	Delete all my data removes docs (verify in Firestore)
+
+⸻
+
+DELIVERABLES
+	•	Updated session flow end-to-end
+	•	History and session details UI
+	•	Stable heat logic + break mode
+	•	Firestore writes throttled + reliable
+	•	Tests + quick verification steps
+
+Do NOT build the remote JSON content engine in this task. We will do it next.

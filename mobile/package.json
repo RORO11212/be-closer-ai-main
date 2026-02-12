@@ -1,0 +1,23 @@
+{
+  "name": "couple-conflict-coach-mobile",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "npx expo start --port 8081",
+    "android": "npx expo start --android",
+    "ios": "npx expo start --ios",
+    "web": "npx expo start --web --port 8081",
+    "seed:content": "npx tsx scripts/seedContent.ts"
+  },
+  "private": true,
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.1.0",
+    "expo-dev-client": "~5.0.20",
+    "firebase": "^11.0.0",
+    "react-native-purchases": "^9.8.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "eas-cli": "^18.0.1"
+  }
+}

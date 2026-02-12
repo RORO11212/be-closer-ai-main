@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "taskId": "pause_90",
+      "title": { "he": "הפסקת 90 שניות", "en": "90-Second Pause" },
+      "description": {
+        "he": "שבו בשקט, קחו נשימות עמוקות, ואל תנסו לפתור כלום. רק להרגיע את הגוף.",
+        "en": "Sit silently, take deep breaths, and do not try to solve anything. Just regulate your nervous system."
+      },
+      "durationMinutes": 2,
+      "tags": ["regulation"]
+    },
+    {
+      "taskId": "appreciation_reset",
+      "title": { "he": "משפט הערכה אחד", "en": "One Appreciation Reset" },
+      "description": {
+        "he": "כל אחד אומר דבר אחד שהוא מעריך בשני, גם אם כרגע קשה.",
+        "en": "Each partner says one thing they appreciate about the other, even if it feels difficult."
+      },
+      "durationMinutes": 3,
+      "tags": ["repair"]
+    }
+  ]
+}

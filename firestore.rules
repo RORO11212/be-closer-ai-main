@@ -1,0 +1,151 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── helpers ───
+    function isAuth() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return isAuth() && request.auth.uid == uid;
+    }
+    function isAdmin() {
+      return isAuth() && request.auth.token.admin == true;
+    }
+    function maxFieldSize(field, len) {
+      return !(field in request.resource.data) || request.resource.data[field].size() <= len;
+    }
+
+    // ─── 1. users/{uid} ───
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'email','displayName','language','onboardingCompleted',
+          'createdAt','updatedAt','subscription','name','subscriptionStatus','uid','coupleId'
+        ])
+        && maxFieldSize('email', 320)
+        && maxFieldSize('displayName', 100);
+      allow update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'email','displayName','language','onboardingCompleted',
+          'createdAt','updatedAt','subscription','name','subscriptionStatus','uid','coupleId'
+        ])
+        && maxFieldSize('email', 320)
+        && maxFieldSize('displayName', 100);
+      allow delete: if isOwner(uid);
+    }
+
+    // ─── 2. couples/{uid} ───
+    match /couples/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'partnerA','partnerB','relationshipDuration',
+          'communicationStyleTags','conflictSensitivity',
+          'createdAt','updatedAt',
+          // legacy flat fields for backward compat
+          'partnerAName','partnerBName','partnerAGender','partnerBGender',
+          'relationshipLength','conflictSensitivityLevel','onboardingCompleted'
+        ]);
+      allow update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'partnerA','partnerB','relationshipDuration',
+          'communicationStyleTags','conflictSensitivity',
+          'createdAt','updatedAt',
+          'partnerAName','partnerBName','partnerAGender','partnerBGender',
+          'relationshipLength','conflictSensitivityLevel','onboardingCompleted'
+        ]);
+      allow delete: if isOwner(uid);
+    }
+
+    // ─── 3. sessions/{sessionId} ───
+    match /sessions/{sessionId} {
+      allow read: if isAuth() && resource.data.uid == request.auth.uid;
+      allow create: if isAuth()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid','language','startedAt','endedAt','durationSeconds',
+          'heatState','avgLevel','peakLevel','timeInHigh','timeInDangerous',
+          'breakCount','lastStepId','answers','createdAt','updatedAt'
+        ])
+        && (!('answers' in request.resource.data) || request.resource.data.answers.size() <= 200);
+      allow update: if isAuth() && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.keys().hasOnly([
+          'uid','language','startedAt','endedAt','durationSeconds',
+          'heatState','avgLevel','peakLevel','timeInHigh','timeInDangerous',
+          'breakCount','lastStepId','answers','createdAt','updatedAt'
+        ])
+        && (!('answers' in request.resource.data) || request.resource.data.answers.size() <= 200);
+      allow delete: if isAuth() && resource.data.uid == request.auth.uid;
+    }
+
+    // ─── 4. reports/{reportId} ───
+    match /reports/{reportId} {
+      allow read: if isAuth() && resource.data.uid == request.auth.uid;
+      allow create: if isAuth()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid','sessionId','mode','language','payload','createdAt'
+        ]);
+      allow update: if false;
+      allow delete: if isAuth() && resource.data.uid == request.auth.uid;
+    }
+
+    // ─── 5. contentConfigs/{docId} ───
+    match /contentConfigs/{docId} {
+      allow read: if isAuth();
+      allow write: if isAdmin();
+    }
+
+    // ─── 6. therapistInvites/{inviteId} ───
+    match /therapistInvites/{inviteId} {
+      allow read: if isAuth() && resource.data.uid == request.auth.uid;
+      allow create: if isAuth()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid','therapistEmail','status','permissions','createdAt','updatedAt'
+        ])
+        && maxFieldSize('therapistEmail', 320);
+      allow update: if isAuth() && resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid','therapistEmail','status','permissions','createdAt','updatedAt'
+        ]);
+      allow delete: if isAuth() && resource.data.uid == request.auth.uid;
+    }
+
+    // ─── 7. therapistShares/{shareId} ───
+    match /therapistShares/{shareId} {
+      allow read: if isAuth() && resource.data.uid == request.auth.uid;
+      allow create: if isAuth()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid','therapistEmail','therapistId','sessionId',
+          'shareLevel','summaryObject','createdAt'
+        ]);
+      allow update: if false;
+      allow delete: if isAuth() && resource.data.uid == request.auth.uid;
+    }
+
+    // ─── 8. couplePatterns/{uid} ───
+    match /couplePatterns/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid);
+    }
+
+    // ─── 9. therapistFeedback/{feedbackId} ───
+    match /therapistFeedback/{feedbackId} {
+      allow read: if isAuth() && resource.data.uid == request.auth.uid;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ─── 10. knowledgeQuestions/{questionId} ───
+    match /knowledgeQuestions/{questionId} {
+      allow read: if isAuth();
+      allow write: if isAdmin();
+    }
+  }
+}

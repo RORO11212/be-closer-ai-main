@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "topics": [
+    { "id": "money", "label": { "en": "Money & Finances", "he": "כסף וכלכלה" } },
+    { "id": "chores", "label": { "en": "Household Chores", "he": "מטלות בית" } },
+    { "id": "parenting", "label": { "en": "Parenting", "he": "הורות" } },
+    { "id": "intimacy", "label": { "en": "Intimacy", "he": "אינטימיות" } },
+    { "id": "communication", "label": { "en": "Communication", "he": "תקשורת" } },
+    { "id": "in_laws", "label": { "en": "In-Laws / Family", "he": "משפחה מורחבת" } },
+    { "id": "work_life", "label": { "en": "Work-Life Balance", "he": "איזון עבודה-חיים" } },
+    { "id": "trust", "label": { "en": "Trust", "he": "אמון" } },
+    { "id": "jealousy", "label": { "en": "Jealousy", "he": "קנאה" } },
+    { "id": "future_plans", "label": { "en": "Future Plans", "he": "תוכניות לעתיד" } },
+    { "id": "other", "label": { "en": "Other", "he": "אחר" } }
+  ],
+  "goals": [
+    { "id": "understand", "label": { "en": "Understand each other", "he": "להבין אחד את השני" } },
+    { "id": "find_solution", "label": { "en": "Find a solution", "he": "למצוא פתרון" } },
+    { "id": "calm_down", "label": { "en": "Calm down together", "he": "להירגע יחד" } },
+    { "id": "be_heard", "label": { "en": "Feel heard", "he": "להרגיש שמקשיבים לי" } },
+    { "id": "set_boundary", "label": { "en": "Set a boundary", "he": "להציב גבול" } },
+    { "id": "apologize", "label": { "en": "Apologize or repair", "he": "להתנצל או לתקן" } },
+    { "id": "reconnect", "label": { "en": "Reconnect emotionally", "he": "להתחבר מחדש רגשית" } }
+  ],
+  "avoids": [
+    { "id": "yelling", "label": { "en": "Yelling", "he": "צעקות" } },
+    { "id": "blaming", "label": { "en": "Blaming", "he": "האשמות" } },
+    { "id": "stonewalling", "label": { "en": "Stonewalling", "he": "התעלמות / שתיקה" } },
+    { "id": "sarcasm", "label": { "en": "Sarcasm", "he": "ציניות" } },
+    { "id": "bringing_past", "label": { "en": "Bringing up the past", "he": "העלאת העבר" } },
+    { "id": "threats", "label": { "en": "Threats", "he": "איומים" } }
+  ],
+  "needs": [
+    { "id": "safety", "label": { "en": "Feeling safe", "he": "תחושת ביטחון" } },
+    { "id": "respect", "label": { "en": "Respect", "he": "כבוד" } },
+    { "id": "appreciation", "label": { "en": "Appreciation", "he": "הערכה" } },
+    { "id": "space", "label": { "en": "Personal space", "he": "מרחב אישי" } },
+    { "id": "connection", "label": { "en": "Connection", "he": "חיבור" } },
+    { "id": "honesty", "label": { "en": "Honesty", "he": "כנות" } },
+    { "id": "support", "label": { "en": "Support", "he": "תמיכה" } },
+    { "id": "autonomy", "label": { "en": "Autonomy", "he": "עצמאות" } }
+  ],
+  "triggers": [
+    { "id": "tone", "label": { "en": "Tone of voice", "he": "טון הדיבור" } },
+    { "id": "dismissal", "label": { "en": "Being dismissed", "he": "להיות מבוטל/ת" } },
+    { "id": "interruption", "label": { "en": "Interruptions", "he": "הפרעות" } },
+    { "id": "eye_roll", "label": { "en": "Eye rolling", "he": "גלגול עיניים" } },
+    { "id": "silence", "label": { "en": "Silent treatment", "he": "שתיקה עונשית" } },
+    { "id": "comparison", "label": { "en": "Comparisons", "he": "השוואות" } },
+    { "id": "defensiveness", "label": { "en": "Defensiveness", "he": "התגוננות" } }
+  ],
+  "limits": {
+    "maxOptionalContextLen": 140,
+    "maxMultiSelect": 5
+  }
+}

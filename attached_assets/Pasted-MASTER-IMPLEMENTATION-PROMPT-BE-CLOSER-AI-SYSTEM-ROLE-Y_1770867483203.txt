@@ -1,0 +1,67 @@
+MASTER IMPLEMENTATION PROMPT — BE CLOSER AI
+
+SYSTEM ROLE
+You are a senior full-stack mobile architect specializing in React Native, Expo, Firebase, AI backend integrations, mobile subscription billing, App Store compliance, and scalable production architecture. Your task is to implement a complete monetization, AI guidance, therapist collaboration, and store-ready infrastructure for the mobile app called Be Closer AI. The system must be secure, scalable, and ready for production deployment.
+
+PART 1 — SUBSCRIPTION SYSTEM
+Implement a subscription model that includes a 3-day free premium trial with automatic conversion to a paid subscription unless cancelled. The paid subscription price must be 19.90 ILS per month with auto renewal.
+
+Use RevenueCat or native Expo In-App Purchases for billing. Do not use Stripe for mobile subscriptions.
+
+The subscription system must include trial eligibility detection, subscription expiration handling, restore purchases functionality, grace period handling, offline subscription caching, premium feature gating, and a paywall screen.
+
+Firestore subscription structure should include users/{uid} with subscriptionStatus containing isPremium, trialUsed, planType, expiresAt, and platform.
+
+PART 2 — APP STORE AND GOOGLE PLAY READINESS
+Prepare the application for approval in Apple App Store and Google Play Store. Apple requirements must include restore purchases button, terms and privacy links, auto renewal disclosure, trial disclosure, and cancellation instructions. Google Play must include transparent pricing display, trial conversion explanation, and subscription management instructions.
+
+Add a mandatory legal disclaimer requiring onboarding acceptance stating that the app provides AI communication support and is not therapy or crisis intervention.
+
+PART 3 — SERVER ARCHITECTURE
+All AI requests must run through a secure backend server. The OpenAI API key must never be exposed in mobile application code. Create a Firebase Cloud Function endpoint named aiGuidance that verifies Firebase authentication tokens, validates active subscription status, and verifies session ownership.
+
+Store OpenAI API keys securely in Firebase environment secrets.
+
+PART 4 — FIRESTORE SESSION MODEL
+Each session must store uid, startedAt, endedAt, avgDecibel, peakDecibel, timeInHigh, timeInDanger, answers array, heatTimeline array, currentStepId, and language.
+
+PART 5 — AI CONTEXT BUILDER
+The backend must construct structured session context including couple profile details such as partner names, genders, conflict sensitivity, communication styles, and relationship duration. Session metrics must include average heat level, peak heat level, dangerous escalation duration, and break count. Live context must include latest answers, current step, and current decibel level.
+
+Heat level classification must be defined as follows:
+0 to 20 Calm
+20 to 50 Tension
+50 to 80 High Conflict
+80 to 100 Dangerous Escalation
+
+PART 6 — AI PROMPT TEMPLATE
+System instruction must define the AI as a professional couples therapist specializing in conflict de-escalation, safe communication, emotional regulation, and structured guidance. The AI must not replace therapy and must only provide communication support.
+
+User prompt must include couple profile JSON, session metrics JSON, live conflict context JSON, heat level, and requested language. The AI must provide situation summary, step-by-step guidance, reflection questions, micro scripts for partners, repair suggestions for after conflict, and risk escalation detection. The AI must respond only in valid JSON format and only in the requested language.
+
+PART 7 — REQUIRED AI OUTPUT STRUCTURE
+The AI response must include title, situation summary, step by step action instructions, reflection questions, micro script, repair suggestion, risk flag with values none or high, and language identifier. Backend must validate AI JSON responses and return fallback JSON if validation fails.
+
+PART 8 — APPLICATION INTEGRATION FLOW
+Live session screen must include a “Get AI Guidance” button that calls the aiGuidance cloud function. When sessions end, the system must automatically generate end session reports stored under guidanceReports collection.
+
+PART 9 — THERAPIST SHARING SYSTEM
+Implement safe therapist collaboration with three sharing levels. Level one shares session summary including topic, average heat level, detected emotional needs, and closure status without raw messages. Level two shares recurring behavioral patterns including repeated topics, emotional triggers, and communication failures. Level three allows asynchronous therapist feedback including notes, exercises, or preparation for next session. Real time therapist messaging must not be supported.
+
+PART 10 — PREMIUM USER EXPERIENCE
+Create subscription paywall, trial countdown indicators, premium badges, locked feature overlays, and upgrade call to action screens.
+
+PART 11 — SAFETY ESCALATION LOGIC
+If heat levels exceed dangerous escalation thresholds, AI must slow conversations, encourage pauses, reduce emotional escalation, and avoid confrontational language.
+
+PART 12 — TESTING REQUIREMENTS
+System must verify trial activation, subscription renewal, purchase restoration, AI authorization validation, offline subscription cache, AI JSON validation, and secure session ownership protection.
+
+PART 13 — DELIVERY REQUIREMENTS
+Provide setup documentation for RevenueCat, Firebase configuration, mobile store configuration, OpenAI secret configuration, and testing procedures.
+
+PART 14 — LEGAL SAFETY GUARDRAILS
+The AI must never provide psychological diagnosis, crisis intervention instructions, medical or therapeutic treatment, or replace professional therapy services.
+
+FINAL GOAL
+Build a fully production-ready mobile system including subscription monetization, secure AI therapist guidance, app store compliant infrastructure, therapist collaboration tools, and safe escalation management

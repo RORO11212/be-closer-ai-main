@@ -1,0 +1,322 @@
+MASTER PROMPT – Be Closer AI Full UX + Therapist Collaboration Upgrade
+
+You are upgrading a production React Native (Expo) app called Be Closer AI.
+
+This is not a cosmetic tweak.
+This is a strategic UX + architecture enhancement.
+
+Implement the following carefully, cleanly, and production-ready.
+
+⸻
+
+1️⃣ HOME SCREEN – FULL REDESIGN (MORE ENGAGING + INTELLIGENT)
+
+REMOVE:
+	•	“Welcome back”
+	•	Generic greeting copy
+
+REPLACE WITH:
+
+🔹 Top Hero Section (Emotional Anchor)
+
+Instead of Welcome, show:
+
+Dynamic personalized headline:
+
+If couple profile exists:
+“How are we showing up today?”
+
+If not:
+“Let’s build something stronger together.”
+
+Under headline:
+Small dynamic insight:
+
+• If no sessions:
+“Start your first guided session and discover your patterns.”
+
+• If sessions exist:
+“You’ve completed 4 sessions. Average tension: 62. Most common theme: Appreciation.”
+
+⸻
+
+🔹 Add These New Sections to Home:
+
+1. Relationship Snapshot Card
+
+Small dashboard style card:
+	•	Last session date
+	•	Average decibel level
+	•	Most recurring need
+	•	Current “Connection Score” (simple calculated metric)
+
+2. Start Session CTA (keep but upgrade styling)
+
+Primary bold gradient button:
+“Start Guided Session”
+
+3. Therapist Sharing Section (NEW)
+
+Card titled:
+“Work with a Therapist”
+
+Description:
+“Share insights, not arguments.”
+
+Button:
+“Manage Therapist Sharing”
+
+This navigates to TherapistSharingScreen
+
+⸻
+
+4. Growth Insights Section
+
+Small carousel or stacked cards:
+• “Recurring topic this month”
+• “Tension usually peaks around…”
+• “Common failed phrasing pattern detected”
+
+These come from sessions analytics.
+
+⸻
+
+2️⃣ BOTTOM NAVIGATION UPDATE
+
+Currently:
+Home | History | Profile
+
+ADD:
+
+Home | History | Therapists | Profile
+
+Therapists tab icon:
+Subtle handshake or network style icon
+
+⸻
+
+3️⃣ PROFILE SCREEN UPGRADE
+
+Currently profile only shows user info.
+
+ADD SECTION:
+
+“Couple Profile”
+
+Display:
+• Partner Names
+• Sensitivity level
+• Communication style
+• Relationship duration
+
+Button:
+“Edit Couple Profile”
+
+This navigates to CoupleSetup screen.
+
+⸻
+
+4️⃣ THERAPIST COLLABORATION SYSTEM (SMART + LEGALLY SAFE)
+
+IMPORTANT RULE:
+
+The app does NOT provide live crisis therapy.
+No SOS live escalation.
+No real-time therapist messaging.
+
+⸻
+
+Create TherapistSharingScreen
+
+Sections:
+
+🟢 Level 1 – Summary Sharing (Default)
+
+User can toggle:
+☑ Share topic
+☑ Share average decibel
+☑ Share recurring needs
+☑ Share closing summary
+☐ Do NOT share raw messages
+
+Generate clean summary only.
+
+⸻
+
+🟡 Level 2 – Pattern Sharing
+
+Allow therapist to see:
+• Recurring themes
+• Decibel patterns
+• Common triggers
+• Failed phrasing types
+
+Never raw arguments.
+
+⸻
+
+🔵 Level 3 – Therapist Feedback (Async Only)
+
+Therapist may:
+• Leave short comment
+• Suggest exercise
+• Suggest reflection question
+
+No real-time messaging.
+
+All async.
+
+⸻
+
+5️⃣ THERAPIST CONNECTION FLOW
+
+User can:
+
+Option A:
+Choose therapist from internal list
+
+Option B:
+Invite external therapist via email
+
+Therapist receives:
+Invitation to “View Insights Dashboard”
+
+NOT access to raw session logs.
+
+⸻
+
+6️⃣ THERAPIST DASHBOARD (Basic MVP)
+
+Simple interface:
+
+• List of couples
+• Summary metrics
+• Recurring themes
+• Session frequency
+• Pattern detection
+
+No raw transcripts.
+
+⸻
+
+7️⃣ LEGAL PROTECTION (MANDATORY)
+
+Add permanent footer disclaimer in settings + first use:
+
+“This application provides AI-guided communication support and is not a substitute for professional mental health treatment. It does not provide crisis intervention.”
+
+Add:
+If risk_flag = high
+
+Show:
+“Please seek professional help. This app is not a crisis service.”
+
+Never position app as therapist replacement.
+
+⸻
+
+8️⃣ LOGO + BRANDING
+
+The app will receive:
+
+• A logo file (PNG/SVG)
+• A background image
+
+Implement:
+
+• Replace text title with logo component
+• Logo appears in header
+• Background image applied globally
+
+⸻
+
+9️⃣ DYNAMIC BACKGROUND SYSTEM
+
+User will upload ONE image.
+
+Implement subtle animated background effect:
+
+Option A (preferred):
+Slow gradient overlay animation on top of image
+
+Option B:
+Very slow parallax scroll effect
+
+Must be:
+• Lightweight
+• Not battery heavy
+• Respect reduced motion accessibility
+
+Background should apply to:
+All screens consistently.
+
+⸻
+
+🔟 REMOVE “WELCOME BACK”
+
+Replace with:
+
+Dynamic emotional state-based greeting:
+
+If tension high recently:
+“Let’s reset the tone.”
+
+If calm recently:
+“You’re building something strong.”
+
+If no data:
+“Start shaping your communication.”
+
+⸻
+
+1️⃣1️⃣ UI STYLE DIRECTION
+
+Be Closer AI should look:
+
+• Premium
+• Calm but bold
+• Deep indigo / electric violet gradients
+• Clean serif headline font
+• Modern sans body font
+• Subtle glow accents
+• Rounded large cards
+• Smooth micro-animations
+• Elegant not playful
+
+Avoid:
+• Cartoonish
+• Therapy cliché
+• Too soft pastel
+
+Think:
+Apple Health + Calm + Notion Pro.
+
+⸻
+
+1️⃣2️⃣ PERFORMANCE
+
+Ensure:
+
+• No animation memory leaks
+• No heavy loops
+• Lazy load therapist screens
+• No unnecessary re-renders
+
+⸻
+
+1️⃣3️⃣ FINAL DELIVERABLE
+
+Provide:
+
+• Updated screen structure
+• New navigation structure
+• Theme update
+• Therapist flow implementation
+• Dynamic background wrapper component
+• Logo component integration
+• Legal text keys
+• Risk handling logic
+
+Do not break existing AI session logic.
+
+Implement cleanly and production-ready.
